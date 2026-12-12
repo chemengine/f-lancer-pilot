@@ -1,0 +1,24 @@
+site_name: F-Lancer Co-op
+site_description: Dokumentation, Download und Server-Guide für das F-Lancer Co-op Pilot-Projekt
+theme:
+  name: material
+  language: de
+  palette:
+    scheme: slate
+    primary: cyan
+    accent: amber
+  features:
+    - navigation.tabs
+    - navigation.top
+    - content.code.copy
+nav:
+  - Start & Download: index.md
+  - Anleitung & Steuerung: quickstart.md
+  - Server selbst hosten: self-hosting.md
+  - Feedback & Wünsche: feedback.md
+  - Modding & Creators: modding.md
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
