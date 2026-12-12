@@ -1,4 +1,6 @@
 site_name: F-Lancer Co-op
+repo_name: chemengine/f-lancer-pilot
+repo_url: https://github.com/chemengine/f-lancer-pilot
 site_description: Dokumentation, Download und Server-Guide für das F-Lancer Co-op Pilot-Projekt
 theme:
   name: material

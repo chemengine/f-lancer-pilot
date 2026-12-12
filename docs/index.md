@@ -2,19 +2,26 @@
 
 Ein Freelancer-inspiriertes Co-op-Weltraumspiel mit dediziertem Headless-Server, modularem Schiffsausbau, dynamischem Handel, Sternenkarte und Mehrspieler-Missionen.
 
+**Aktuelle Pilot-Version:** `v0.1.0-pilot.1`
+
 ## Download
 
-Die aktuellen Test-Builds liegen unter **GitHub Releases** (portable Archive ohne Installer):
+Alle Builds sind portable Archive ohne Installer (entpacken und direkt starten):
 
-- **Windows (64-Bit):** `F-Lancer-v<version>-windows.zip` entpacken und `F-Lancer.exe` starten.
-- **Linux (64-Bit):** `F-Lancer-v<version>-linux.tar.gz` entpacken und `./F-Lancer.x86_64` ausführen.
-- **Linux Headless-Server:** `F-Lancer-v<version>-server-linux.tar.gz` entpacken und `./start_server.sh` starten.
+| Plattform | Paket | Start |
+| :--- | :--- | :--- |
+| **Windows (64-Bit)** | [F-Lancer-v0.1.0-pilot.1-windows.zip](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.1.0-pilot.1/F-Lancer-v0.1.0-pilot.1-windows.zip) | Entpacken und `F-Lancer.exe` starten |
+| **Linux Client (64-Bit)** | [F-Lancer-v0.1.0-pilot.1-linux.tar.gz](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.1.0-pilot.1/F-Lancer-v0.1.0-pilot.1-linux.tar.gz) | Entpacken und `./F-Lancer.x86_64` ausführen |
+| **Linux Dedicated Server** | [F-Lancer-v0.1.0-pilot.1-linux.tar.gz](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.1.0-pilot.1/F-Lancer-v0.1.0-pilot.1-linux.tar.gz) | Entpacken und `./start_server.sh` starten |
+| **Prüfsummen** | [SHA256SUMS.txt](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.1.0-pilot.1/SHA256SUMS.txt) | Optional zur Verifikation (`sha256sum -c`) |
+
+Alle Versionen und Changelogs: [GitHub Releases](https://github.com/chemengine/f-lancer-pilot/releases)
 
 !!! note "Windows SmartScreen"
     Die Pilot-Builds sind nicht kommerziell signiert. Falls Windows beim ersten Start eine SmartScreen-Meldung zeigt: **Weitere Informationen → Trotzdem ausführen**.
 
 !!! warning "Versionsgleichheit"
-    Server und alle Clients müssen exakt dieselbe Version nutzen. Bei Abweichungen weist der Server den Login mit der erwarteten Versionsnummer ab.
+    Server und alle Clients müssen exakt dieselbe Version (`v0.1.0-pilot.1`) nutzen. Bei Abweichungen weist der Server den Login mit der erwarteten Versionsnummer ab.
 
 ## Einstieg
 
