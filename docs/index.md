@@ -12,7 +12,9 @@ Alle Builds sind portable Archive ohne Installer (entpacken und direkt starten):
 | :--- | :--- | :--- |
 | **Windows (64-Bit)** | [F-Lancer-v0.1.0-pilot.2-windows.zip](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.1.0-pilot.2/F-Lancer-v0.1.0-pilot.2-windows.zip) | Entpacken und `F-Lancer.exe` starten |
 | **Linux Client (64-Bit)** | [F-Lancer-v0.1.0-pilot.2-linux.tar.gz](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.1.0-pilot.2/F-Lancer-v0.1.0-pilot.2-linux.tar.gz) | Entpacken und `./F-Lancer.x86_64` ausführen |
-| **Linux Dedicated Server** | [F-Lancer-v0.1.0-pilot.2-linux.tar.gz](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.1.0-pilot.2/F-Lancer-v0.1.0-pilot.2-linux.tar.gz) | Entpacken und `./start_server.sh` starten |
+| **Linux Dedicated Server** | [F-Lancer-v0.1.0-pilot.2-server-linux.tar.gz](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.1.0-pilot.2/F-Lancer-v0.1.0-pilot.2-server-linux.tar.gz) | Entpacken und `./start_server.sh` starten |
+| **F-Lancer Creator (Windows)** | [F-Lancer-Creator-v0.1.0-pilot.2-windows.zip](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.1.0-pilot.2/F-Lancer-Creator-v0.1.0-pilot.2-windows.zip) | Entpacken und `F-Lancer-Creator.exe` starten |
+| **F-Lancer Creator (Linux)** | [F-Lancer-Creator-v0.1.0-pilot.2-linux.tar.gz](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.1.0-pilot.2/F-Lancer-Creator-v0.1.0-pilot.2-linux.tar.gz) | Entpacken und `./F-Lancer-Creator.x86_64` ausführen |
 | **Prüfsummen** | [SHA256SUMS.txt](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.1.0-pilot.2/SHA256SUMS.txt) | Optional zur Verifikation (`sha256sum -c`) |
 
 Alle Versionen und Changelogs: [GitHub Releases](https://github.com/chemengine/f-lancer-pilot/releases)
