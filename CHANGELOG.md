@@ -3,6 +3,38 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
+## [Unreleased] (Updates 95–101)
+
+### Update 101 – Funktionale Sprungloecher & Universums-Editor (2026-12-16) `[Gameplay & Editor]`
+- **Dev:** server/server_main.gd (Sprungloch-Transit inkl. static/temporary/cyclic/unidirectional/erratic/unstable), client/ui/client_main.gd & info_inspector.gd (Kontakte, 3D-Auswahl, Autopilot, Proximity-Prompt, Inspector), tools/system_editor_panel.gd (Ziel-Sprungloch-Dropdown), tools/universe_editor_panel.gd & tools/content_editor.gd (neuer Universums-Editor mit feinem Raster, System-Drag&Drop, Basis-Metadaten, Quick-Connect & automatischer Rand-Platzierung).
+- **User:** Sprungloecher funktionieren nun vollstaendig im Spiel (inkl. Anflug, Autopilot, Kontakte und Spezialtypen wie zyklisch, instabil oder unberechenbar). Zusaetzlich steht im Creator nun ein eigener Universums-Editor zum Anlegen, Verschieben und Verbinden von Sternensystemen zur Verfuegung.
+
+### Update 100 – In-Flight Comm-Fenster (Portrait + Funk) (2026-12-16) `[Allgemein]`
+- **Dev:** comm_window.gd, comm_radio_filter.gdshader, net_sync.gd, audio_manager.gd, audio_config.json, coop_ui.gd, client_main.gd, server_main.gd, patrol_manager.gd, mission_manager.gd, side_mission_manager.gd & network_config.gd: Nicht-blockierendes HUD-Comm-Overlay mit Funk-Shader, Portrait-Aufloesung (AssetLoader + prozeduraler Fallback), Wellenform, Prioritaets-Queue, Dialog-Bus-Squelch (comm_open/comm_close/comm_alert), RPC notify_comm_message (PROTOCOL_VERSION 8), Server-Trigger und /comm-Befehl.
+- **Dev:** comm_window.gd, ship_controller.gd, client_main.gd, net_sync.gd, server_main.gd & network_config.gd: Export-sicherer Portrait-Scanner fuer <m|f>_<faction>[_helm][_XX].png & robot_*.png; neuer Andock-Freigabe-RPC (request_dock_clearance/notify_dock_clearance, PROTOCOL_VERSION 9) beim Uebergang nach Phase 0 des Andock-Autopiloten inkl. Reputations-Check und Comm-Bestaetigung/-Ablehnung.
+- **User:** Neues In-Flight Comm-Fenster mit Charakter-Portrait, animiertem Funk-Filter und Funk-Audio für Startfreigaben, Warnungen, Stationsalarme sowie Story- und Nebenmissions-Meldungen, ohne den Spielfluss im Multiplayer zu unterbrechen.
+- **User:** Stationen senden nach dem Anflug jetzt per Funk eine Andock-Bestätigung oder -Verweigerung (inkl. Abbruch bei feindlicher Gesinnung); eigene Charakter-Portraits aus assets/images/portraits/ werden automatisch nach Fraktion und Rolle geladen.
+
+### Update 99 – Missions-Persistenz nach Reconnect, JSON-Quest-Reihen & Chase-Kamera-Zoom (2026-12-16) `[Missionen, Quests & Kamera]`
+- **Dev:** quest_def.gd, quest_manager.gd, data_registry.gd, save_manager.gd, side_mission_manager.gd, server_main.gd, ship_camera.gd, options_panel.gd, coop_ui.gd & client_main.gd: Persistenz für active_side_mission, active_quests, completed_quests und quest_flags in PlayerSave; QuestManager State-Machine (Stages, Trigger, Auto-Start, Prerequisites); HUD-Sync via _sync_peer_mission_ui(); angepasster Chase-Abstand (_default_zoom_mult = 0.85, KEY_HOME) und default_camera_zoom in OptionsPanel.
+- **User:** Offene Nebenmissionen und Quests bleiben nach dem Ausloggen erhalten und werden beim erneuten Login inklusive HUD-Wegpunkt fortgesetzt; neues modbares System für mehrstufige Quest-Reihen über data/quests/*.json; die Verfolgerkamera sitzt näher hinter dem Schiff (skaliert mit der Schiffsgröße) und bietet [Pos1] zum Zurücksetzen sowie einen Default-Zoom-Regler in den Visuals-Optionen (bei aktiven Dev-Options).
+
+### Update 98 – Kamera-Zoom (Bild auf/ab), Turmansicht-Fadenkreuz, Map-Sichtbarkeit & einheitliche Feindlichkeit (2026-12-16) `[Kamera, Kampf & UI]`
+- **Dev:** ship.gd, ship_camera.gd, flight_hud.gd, options_panel.gd, coop_ui.gd, net_sync.gd, server_main.gd, combat_manager.gd, client_main.gd & star_map.gd: visual_radius, PageUp/PageDown-Zoom & Velocity-Kompensation in Tradelanes, normaler Gimbal-Cursor im Turmmodus, _reputation_loss_mult sowie einheitlicher Hostility-Resolver in _step_ai_specials().
+- **User:** Mobile Stationen erscheinen in der Kontaktliste nur in Sensorreichweite, bleiben auf der Karte nach Entdeckung aber dauerhaft sichtbar; neuer Kamera-Zoom mit Bild auf/ab in Flug- und Turmansicht [H] inkl. schiffsgrößenabhängigem Abstand und normalem Zielkreuz; globaler Rufverlust-Faktor in den Dev-Optionen; verbündete Stationen feuern keine Raketen/Minen mehr auf Spieler.
+
+### Update 97 – Tradelane-Scan-Aufdeckung, Mobile-Station-Spawnpoints, Turmansicht [H] & Danger-Musik (2026-12-16) `[Gameplay, UI & Audio]`
+- **Dev:** system_data.gd, patrol_manager.gd, server_main.gd, combat_manager.gd, ship_camera.gd, ship_controller.gd, audio_manager.gd, flight_hud.gd, client_main.gd, coop_ui.gd, star_map.gd & update_project_index.sh: Tradelane-Discovery, fighter_spawn_count auf MobileStationDef, CameraMode.TURRET [H], weiches Audio-Crossfade und kompakter Funktions-Index.
+- **User:** Handelsrouten werden erst in Sensorreichweite eines Tores auf der Karte aufgedeckt und docken präziser an; Mobile Stationen erscheinen nur in Sensorreichweite und können eigene Jäger starten; neue 360°-Turmansicht mit [H]; sanfterer Reputationsverlust sowie weiches Ein-/Ausfaden der Danger-Musik.
+
+### Update 96 – HUD-Gesinnungsfarben für Stationen, Gefechts-Aktivierung für Auto-Türme & Verbündeten-Alarm (2026-12-16) `[Kampf, KI & HUD]`
+- **Dev:** server/combat_manager.gd, server/server_main.gd, client/ui/flight_hud.gd & client/ui/client_main.gd: _combat_active_timers & _hostility_resolver für Auto-Türme, get_faction_disposition() für statische Fraktions-Objekte sowie Gefechtsmusik bei Beschuss verbündeter Einheiten.
+- **User:** Stationen und Fraktions-Objekte zeigen im HUD jetzt ihre echte Gesinnungsfarbe (grün/weiß/rot); Auto-Türme schießen nicht mehr auf verbündete Piraten, werden erst im aktiven Gefecht aktiv und unterstützen angegriffene Verbündete inkl. Gefechtsmusik.
+
+### Update 95 – Developer-Options Toggle, Reputation-Slider & /set reputation Befehl (2026-12-16) `[Dev-Tools & UI]`
+- **Dev:** client/ui/options_panel.gd, client/ui/coop_ui.gd, client/ui/client_main.gd, shared/net_sync.gd & server/server_main.gd: Developer-Options-Bool (client_settings.cfg), Live-Reputation-Slider im Profil, NetSync.request_set_reputation RPC sowie /set reputation <fraktion> <-1..1> Chat-Befehl.
+- **User:** Optionale Developer Options im Einstellungsmenü schalten Reputation-Slider im Piloten-Profil und Test-Befehle frei.
+
 ## [v0.2.1] – 2026-12-16 (Updates 82–94)
 Protokoll-Version: `6`
 
