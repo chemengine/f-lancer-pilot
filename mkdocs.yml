@@ -19,6 +19,7 @@ nav:
   - Server selbst hosten: self-hosting.md
   - Feedback & Wünsche: feedback.md
   - Modding & Creators: modding.md
+  - Changelog: changelog.md
 markdown_extensions:
   - admonition
   - tables
