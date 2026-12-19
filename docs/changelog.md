@@ -2,7 +2,7 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
-## Änderungen in Entwicklung (Updates 95–101)
+## Änderungen in Entwicklung (Updates 95–107)
 
 ### Dev-Tools & UI
 - Optionale Developer Options im Einstellungsmenü schalten Reputation-Slider im Piloten-Profil und Test-Befehle frei.
@@ -25,6 +25,29 @@
 
 ### Gameplay & Editor
 - Sprungloecher funktionieren nun vollstaendig im Spiel (inkl. Anflug, Autopilot, Kontakte und Spezialtypen wie zyklisch, instabil oder unberechenbar). Zusaetzlich steht im Creator nun ein eigener Universums-Editor zum Anlegen, Verschieben und Verbinden von Sternensystemen zur Verfuegung.
+
+### Fix
+- Gegner in Missionen, Nebenmissionen und Quests sind jetzt unabhaengig von der Fraktions-Reputation immer feindlich, bleiben an ihrem Missionswegpunkt statt Patrouillen zu verfolgen und setzen wieder zuverlaessig ihre Energiewaffen und Geschuetztuerme ein.
+
+### Engine & Datenmodell
+- Technisches Fundament fuer nicht-lineare Koop-Missionen und mehrschichtige dynamische Lore-Eintraege integriert (synchronisierter Weltzustand, gemeinsame Bedingungslogik und modfaehige Missions-/Info-Daten).
+- Headless-Validierungstest fuer World-State und Missionsdaten stabilisiert.
+
+### Gameplay & Narrative
+- Neues Gruppen-Lexikon [F10] mit mehrschichtigen Lore-Eintraegen (Layered Lore), automatischen Querverweisen ueber gemeinsame Tags, ungelesen-Markierungen, nicht-blockierenden Koop-Benachrichtigungen sowie Freischaltungen durch Stations-Andocken, Barmann-Gespraeche, Scans und verknuepfte Info-Cards.
+- Stabilitaets-Fix fuer Headless-Tests und WorldState-Auswertung.
+- Syntax-Fix fuer Barmann-Geruechte auf dem Server.
+
+### Missionen
+- Erster Teil der neuen Missions-Engine: Nicht-lineare JSON-Missionen mit echten Spielwelt-Triggern (Anflugzonen, Scannen, Andocken, Ziele zerstoeren, Timer), If/Else-Verzweigungen, Lexikon-Freischaltungen, Koop-Synchronisation (inkl. Late-Join), Speichern/Laden sowie kompakter Missionsziel-Anzeige im HUD.
+- Fehlerbereinigung beim automatisierten Missions-Testlauf.
+
+### Gameplay
+- Missionen koennen nun zeitlich geordnete Funksprueche und Sprachzeilen im Flug abspielen, lokale 2D-Terminals beim Andocken anzeigen, 3D-Sequenzen mit Gruppen-Bereitschafts-Check starten, gemeinsame Koop-Entscheidungen mit Abstimmung treffen und phasenabhaengige Missionsmusik einspielen.
+- Verbesserte Stabilitaet bei Timern fuer Koop-Entscheidungen und 3D-Bereitschafts-Checks.
+
+### Editor
+- Der Game-Editor bietet jetzt einen visuellen, Node-basierten Missionseditor mit Inspektor fuer Cues, Trigger und Texte sowie automatischem Layout fuer nicht-lineare Koop-Missionen.
 
 ## v0.2.1 – 2026-12-16 (Updates 82–94)
 

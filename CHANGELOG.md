@@ -3,7 +3,41 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
-## [Unreleased] (Updates 95–101)
+## [Unreleased] (Updates 95–107)
+
+### Update 107 – Node-basierter Missionseditor, Cue-Inspektor & Auto-Layout (2026-12-19) `[Editor]`
+- **Dev:** tools/mission_editor_panel.gd, tools/mission_cue_inspector.gd, tools/mission_auto_layout.gd, tools/content_editor.gd, tools/test_mission_editor_107.gd, shared/defs/mission_graph_def.gd, shared/data_registry.gd: GraphEdit-Missionseditor als neuen Creator-Tab integriert (Start/Phase/If-Else/Koop-Entscheidung/Abschluss/Abbruch, kompakte Condition-Felder an Nodes & Edges), Cue- & Text-Inspektor fuer geordnete Cues, Medien/Koop-Unterbrechungsgrad, Blackboard/Ruf/Info-Fragmente und direkte Bearbeitung von mission_<id>_texts.json, deterministisches Auto-Layout mit partiellem Fallback fuer extern ergaenzte Nodes sowie strikte 3-Datei-Speicherung.
+- **User:** Der Game-Editor bietet jetzt einen visuellen, Node-basierten Missionseditor mit Inspektor fuer Cues, Trigger und Texte sowie automatischem Layout fuer nicht-lineare Koop-Missionen.
+
+### Update 106 – Missions-Runtime Teil 2: Cue-Sequenzer, Koop-Medien, Entscheidungen & Musik-Override (2026-12-19) `[Gameplay]`
+- **Dev:** PROTOCOL_VERSION 13->14 (shared/network_config.gd, shared/net_sync.gd); Cue-Sequenzer mit delay/comm/voice_line/image_2d/scene_3d/music_override sowie Abbruch bei Node-Wechsel/Abort, 3D-Ready-Check und Koop-Entscheidungssystem (decision-Node mit Timeout/Host-Fallback/Disconnect-Schutz) in server/mission_runtime.gd & server/server_main.gd; AudioManager Prioritaets-Override & Voice-Playback (client/audio/audio_manager.gd, data/audio_config.json); MissionMediaOverlay (client/ui/mission_media_overlay.gd) in coop_ui.gd & client_main.gd inkl. Tod-Rueckfall; Testmission test_runtime_106 + Headless-Test tools/test_mission_runtime_106.gd.
+- **Dev:** Fix: Tick-Reihenfolge in server/mission_runtime.gd (_step_decisions vor _step_ready_checks/_step_cue_queues) + State-Sync nach Ready-Check-Abschluss; Dock-Reset in Test 5 von tools/test_mission_runtime_106.gd.
+- **User:** Missionen koennen nun zeitlich geordnete Funksprueche und Sprachzeilen im Flug abspielen, lokale 2D-Terminals beim Andocken anzeigen, 3D-Sequenzen mit Gruppen-Bereitschafts-Check starten, gemeinsame Koop-Entscheidungen mit Abstimmung treffen und phasenabhaengige Missionsmusik einspielen.
+- **User:** Verbesserte Stabilitaet bei Timern fuer Koop-Entscheidungen und 3D-Bereitschafts-Checks.
+
+### Update 105 – Missions-Runtime (Teil 1): State-Machine, Trigger, Logik-Aktionen & Koop-Sync (2026-12-19) `[Missionen]`
+- **Dev:** Neue host-autoritative Missions-State-Machine server/mission_runtime.gd fuer JSON-Missionsgraphen (If/Else-Edges via ConditionEvaluator, Spielwelt-Trigger: enter_system, enter_zone, scan_object, destroy_target, dock_station, timer, counter_reached/flag_equals; reine Logik-Aktionen: Blackboard-Flags/Counter/WorldState, Fraktionsruf, unlock_info_fragment, NPC/Loot-Spawn; sauberes Ignorieren/Loggen von Teil-2-Cues). Integration in server/server_main.gd, Save/Load in server/save_manager.gd, Koop- & Late-Join-Sync via shared/net_sync.gd (PROTOCOL_VERSION 12 -> 13 in shared/network_config.gd), HUD-Missions-Tracker & Debug-Steuerung (/mission, F10-Panel) in client/ui/client_main.gd & client/ui/coop_ui.gd, 5-Node-Testmission data/missions/mission_test_runtime_105*.json sowie Headless-Test tools/test_mission_runtime_105.gd.
+- **Dev:** Fix: Compile-Time-Abhaengigkeit von server/mission_runtime.gd zu SystemInstance/NetSync in get_primary_mission_ui entfernt (Variant) und dynamisches load() in tools/test_mission_runtime_105.gd fuer fehlerfreien Headless-Start genutzt.
+- **User:** Erster Teil der neuen Missions-Engine: Nicht-lineare JSON-Missionen mit echten Spielwelt-Triggern (Anflugzonen, Scannen, Andocken, Ziele zerstoeren, Timer), If/Else-Verzweigungen, Lexikon-Freischaltungen, Koop-Synchronisation (inkl. Late-Join), Speichern/Laden sowie kompakter Missionsziel-Anzeige im HUD.
+- **User:** Fehlerbereinigung beim automatisierten Missions-Testlauf.
+
+### Update 104 – Dynamische Info-Objects (Layered Lore) & Spieler-Lexikon (2026-12-19) `[Gameplay & Narrative]`
+- **Dev:** shared/defs/info_object_def.gd, shared/world_state.gd, shared/defs/consumable_def.gd, shared/system_data.gd, shared/net_sync.gd, shared/network_config.gd (PROTOCOL_VERSION 11->12), server/server_main.gd, client/ui/client_main.gd, client/ui/coop_ui.gd, client/ui/lexicon_panel.gd, client/ui/ui_icons.gd, client/ui/options_panel.gd, project.godot, data/info_objects/{trenton_outpost,fort_bush_freeport,honshu_white_box}.json, data/consumables.json, data/systems/{system_si_01,test_system}.json, tools/test_layered_lore_104.gd
+- **Dev:** Fix: is_inside_tree()-Guard in shared/world_state.gd (_build_faction_aliases); dynamisches SaveManager-Laden und Node-Cleanup in tools/test_layered_lore_104.gd
+- **Dev:** Fix: Korrektes Escaping der Anfuehrungszeichen in _on_bar_rumor_requested (server/server_main.gd).
+- **User:** Neues Gruppen-Lexikon [F10] mit mehrschichtigen Lore-Eintraegen (Layered Lore), automatischen Querverweisen ueber gemeinsame Tags, ungelesen-Markierungen, nicht-blockierenden Koop-Benachrichtigungen sowie Freischaltungen durch Stations-Andocken, Barmann-Gespraeche, Scans und verknuepfte Info-Cards.
+- **User:** Stabilitaets-Fix fuer Headless-Tests und WorldState-Auswertung.
+- **User:** Syntax-Fix fuer Barmann-Geruechte auf dem Server.
+
+### Update 103 – Zentrales World-State-Blackboard, Condition-Evaluator & KI-freundliches Missions-/Info-JSON-Modell (2026-12-19) `[Engine & Datenmodell]`
+- **Dev:** Neu: shared/world_state.gd (Autoload WorldState), shared/condition_evaluator.gd, shared/defs/mission_graph_def.gd (3-Datei-Trennung Logik/Layout/Texte), shared/defs/info_object_def.gd, Beispieldaten unter data/missions/ und data/info_objects/, Headless-Testskript tools/test_world_state_103.gd. Geaendert: project.godot, shared/net_sync.gd (sync_blackboard_snapshot/delta), shared/network_config.gd (PROTOCOL_VERSION 11->12), shared/data_registry.gd, server/save_manager.gd, server/server_main.gd (Persistenz, Late-Join-Sync, /ws, /eval, /validate_data), client/ui/client_main.gd.
+- **Dev:** Fix in tools/test_world_state_103.gd: Testlauf nach Autoload-Start in SceneTree._process() verschoben, dynamisches Laden von server/save_manager.gd fuer Save/Load-Roundtrip und Autoload-Checks (WorldState, DataRegistry) ergaenzt.
+- **User:** Technisches Fundament fuer nicht-lineare Koop-Missionen und mehrschichtige dynamische Lore-Eintraege integriert (synchronisierter Weltzustand, gemeinsame Bedingungslogik und modfaehige Missions-/Info-Daten).
+- **User:** Headless-Validierungstest fuer World-State und Missionsdaten stabilisiert.
+
+### Update 102 – Missions-KI ID-Kollision, Energiewaffen-Feuer & Reputation-Override (2026-12-17) `[Fix]`
+- **Dev:** shared/ship/ship.gd, shared/net_sync.gd, shared/network_config.gd (PROTOCOL_VERSION 10->11), server/side_mission_manager.gd, server/patrol_manager.gd, server/ai_pilot.gd, server/combat_manager.gd, server/server_main.gd, client/ui/client_main.gd, client/ui/flight_hud.gd: Getrennter Entity-ID-Bereich fuer SideMissionManager (-30000) vs. PatrolManager (-50000) inkl. Kollisions-Guards; force_hostile Reputation-Override fuer Missions-, Nebenmissions- und Quest-Gegner auf Server und Client; Missionsschiffe bleiben am Missionswegpunkt statt Patrouillen anzusteuern; KI-Energiewaffen-Feuerkegel/Reichweite verbessert und Auto-Tuerme fuer KI-Schiffe ohne Primaerwaffen (z.B. Gunship) im Angriff aktiviert.
+- **User:** Gegner in Missionen, Nebenmissionen und Quests sind jetzt unabhaengig von der Fraktions-Reputation immer feindlich, bleiben an ihrem Missionswegpunkt statt Patrouillen zu verfolgen und setzen wieder zuverlaessig ihre Energiewaffen und Geschuetztuerme ein.
 
 ### Update 101 – Funktionale Sprungloecher & Universums-Editor (2026-12-16) `[Gameplay & Editor]`
 - **Dev:** server/server_main.gd (Sprungloch-Transit inkl. static/temporary/cyclic/unidirectional/erratic/unstable), client/ui/client_main.gd & info_inspector.gd (Kontakte, 3D-Auswahl, Autopilot, Proximity-Prompt, Inspector), tools/system_editor_panel.gd (Ziel-Sprungloch-Dropdown), tools/universe_editor_panel.gd & tools/content_editor.gd (neuer Universums-Editor mit feinem Raster, System-Drag&Drop, Basis-Metadaten, Quick-Connect & automatischer Rand-Platzierung).
