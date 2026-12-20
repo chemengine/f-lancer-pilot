@@ -3,7 +3,29 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
-## [Unreleased] (Updates 95–112)
+## [v0.5.1] – 2026-12-20 (Updates 113–114)
+Protokoll-Version: `17`
+
+### Update 114 – Restreferenz _get_secret_text in star_map.gd bereinigt & Sprungloch-Inspektor ergaenzt (2026-12-20) `[UI & Bugfix]`
+- **Dev:** data/consumables.json, shared/net_sync.gd, shared/network_config.gd (p16), server/server_main.gd, client/ui/client_main.gd, client/ui/coop_ui.gd, client/ui/star_map.gd: Altes Intel-/Secret-Reveal-System entfernt; hole_-Discovery & JumpHole-Rendering/Picking auf Nav-Map ergaenzt; Multi-Hop-BFS-Routing ueber JumpGates und JumpHoles fuer Missionswegpunkte implementiert.
+- **Dev:** shared/playthrough_manager.gd (neu), shared/network_config.gd (p17, --playthrough), shared/net_sync.gd (notify_playthrough_info), server/save_manager.gd (set_custom_root), server/server_main.gd, client/ui/client_main.gd, client/ui/coop_ui.gd: Isolierte Server-Playthroughs unter user://playthroughs/<id>/ (Weltzustand, Story, Accounts & Charaktere pro Spielstand) sowie Hauptmenue-Auswahl inkl. ausgegrauter externer Freundes-Playthroughs.
+- **Dev:** client/ui/logbook_panel.gd (neu), server/mission_runtime.gd (task_history, briefings, journal snapshot), server/server_main.gd (require_docked check), client/ui/comm_window.gd (Stations-Queue & Modal-Pause), client/ui/coop_ui.gd: Zweispaltiges Logbuch mit Filtern & Aufgabenverlauf, goldener Logbuch-Alert-Punkt, Entfernung von Tracker/Banner/Lexikon-Toast zugunsten eines zentralen Toast-Slots.
+- **Dev:** shared/defs/mission_graph_def.gd (auto_start, next_mission_id), shared/data_registry.gd (mission_sources, sicheres Loeschen pro Mod-Kontext), tools/mission_editor_panel.gd ([BASE]/[MOD]-Anzeige), server/mission_runtime.gd (ensure_initial_story_missions, Verkettung, set_group_hostile), server/server_main.gd, data/missions/mission_gmg_01..04*.json (+ Mod 215_as): Story-Auto-Start bei neuem Playthrough, automatische Folge-Missionen, 8s-Scan-Phase & neutraler Spawn der Honshu-Aufklaerer (Despawn erst nach Rueckzugs-Timer).
+- **Dev:** client/ui/coop_ui.gd (_raise_modal_layers): Verbliebene z_index/move_child-Referenz auf das entfernte _lexicon_toast_panel bereinigt.
+- **Dev:** client/ui/star_map.gd (_emit_current_inspect_object): Verbliebenen _get_secret_text-Aufruf entfernt und Sprungloch-Typ/Zielsystem fuer den Info-Inspektor ergaenzt.
+- **User:** Veraltete Geheimdaten-Kaeufe entfernt (einheitliches Lexikon-/Info-Card-System); entdeckte Sprungloecher erscheinen jetzt auf System- und Universumskarte und Missionsrouten fuehren auch ueber mehrstufige Sprungloch-Verbindungen (z. B. Honshu -> Sigma-7 -> Sigma-13).
+- **User:** Neues Playthrough-System im Hauptmenue: Eigene Spielstaende mit Mod-Auswahl erstellen, verwalten und gemeinsam im Koop spielen; bei Freunden besuchte Playthroughs werden ausgegraut in der Uebersicht angezeigt.
+- **User:** Neues Missions-Logbuch [F5] mit Liste, Filtern (Offen/Abgeschlossen/Gescheitert/Typ), aktueller Aufgabe inkl. optionaler Ziele und Verlauf ([✓]/[✗]); aufgeraeumte Benachrichtigungen mit goldenem Logbuch-Punkt und sauberer Comm-Warteschlange beim Andocken.
+- **User:** Die GMG-Origins-Kampagne startet bei einem neuen Playthrough jetzt automatisch (erster Auftrag: Andocken auf Yukawa) und schaltet Folgemissionen nahtlos frei; die Honshu-Aufklaerer in Sigma-13 bleiben waehrend des Scans sichtbar und Missions-Dateien trennen Basisspiel und Mods sauber.
+- **User:** Startfehler nach der Benachrichtigungs-Bereinigung behoben.
+- **User:** Karten-Inspektor bereinigt und Detailanzeige fuer Sprungloecher ergaenzt.
+
+### Update 113 – Changelog-Abschluss, Release-Notes-Archivierung & Pipeline-Bereinigung (2026-12-20) `[Tooling & Release]`
+- **Dev:** tools/record_changelog.py (Archivierung nach release_notes/RELEASE_NOTES_v<VERSION>.md und Reset von RELEASE_NOTES.md nach release), tools/publish_pilot.sh (automatischer Release-Abschluss bei all/release + Nutzung archivierter Release-Notes), tools/update_project_index.sh & tools/audit_assets.py (backups/.backups/dist/site/release_notes/215AS_mod ausgeschlossen), tools/build_release.sh, tools/index_summaries.json, .gitignore, release-pipeline.md aktualisiert; veraltete DEPLOY.md, tools/build_creator.sh, tools/export_presets.template.cfg und lose Server-Binaries im Root entfernt; v0.5.0 (Updates 95-112) abgeschlossen.
+- **User:** Interne Release- und Changelog-Pipeline korrigiert: Abgeschlossene Versionen werden sauber im Changelog getrennt und archiviert, sodass neue Release-Notes nur noch aktuelle Änderungen enthalten.
+
+## [v0.5.0] – 2026-12-20 (Updates 95–112)
+Protokoll-Version: `15`
 
 ### Update 112 – Auto-Start fuer Story-Missionen & Jump-Gate-Anker in Missions-Runtime/Validator (2026-12-20) `[Story & Missions-System]`
 - **Dev:** server/mission_runtime.gd (auto_start_enabled, _can_auto_start_mission, _try_auto_start_missions_for_event, _try_auto_start_continuous_missions, _resolve_anchor_pos_in_system fuer Station/MobileStation/JumpGate/JumpHole/Prop in Zone-/Scan-Triggern & Wegpunkten), server/server_main.gd (auto_start_enabled aktivieren, on_player_docked bei angedocktem Login-Spawn, Gate-/Hole-/MobileStation-Anker in _resolve_runtime_spawn_pos), tools/narrative_validator.gd (anchors_by_sys/all_anchors fuer Jump-Gates & Jump-Holes bei Positions-/Fokus-Referenzen), tools/mission_cue_inspector.gd (Hinweistexte fuer Station-/Gate-IDs).

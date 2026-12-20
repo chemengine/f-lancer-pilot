@@ -2,7 +2,24 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
-## Änderungen in Entwicklung (Updates 95–112)
+## v0.5.1 – 2026-12-20 (Updates 113–114)
+
+Protokoll-Version: `17`
+
+### Tooling & Release
+- Interne Release- und Changelog-Pipeline korrigiert: Abgeschlossene Versionen werden sauber im Changelog getrennt und archiviert, sodass neue Release-Notes nur noch aktuelle Änderungen enthalten.
+
+### UI & Bugfix
+- Veraltete Geheimdaten-Kaeufe entfernt (einheitliches Lexikon-/Info-Card-System); entdeckte Sprungloecher erscheinen jetzt auf System- und Universumskarte und Missionsrouten fuehren auch ueber mehrstufige Sprungloch-Verbindungen (z. B. Honshu -> Sigma-7 -> Sigma-13).
+- Neues Playthrough-System im Hauptmenue: Eigene Spielstaende mit Mod-Auswahl erstellen, verwalten und gemeinsam im Koop spielen; bei Freunden besuchte Playthroughs werden ausgegraut in der Uebersicht angezeigt.
+- Neues Missions-Logbuch [F5] mit Liste, Filtern (Offen/Abgeschlossen/Gescheitert/Typ), aktueller Aufgabe inkl. optionaler Ziele und Verlauf ([✓]/[✗]); aufgeraeumte Benachrichtigungen mit goldenem Logbuch-Punkt und sauberer Comm-Warteschlange beim Andocken.
+- Die GMG-Origins-Kampagne startet bei einem neuen Playthrough jetzt automatisch (erster Auftrag: Andocken auf Yukawa) und schaltet Folgemissionen nahtlos frei; die Honshu-Aufklaerer in Sigma-13 bleiben waehrend des Scans sichtbar und Missions-Dateien trennen Basisspiel und Mods sauber.
+- Startfehler nach der Benachrichtigungs-Bereinigung behoben.
+- Karten-Inspektor bereinigt und Detailanzeige fuer Sprungloecher ergaenzt.
+
+## v0.5.0 – 2026-12-20 (Updates 95–112)
+
+Protokoll-Version: `15`
 
 ### Dev-Tools & UI
 - Optionale Developer Options im Einstellungsmenü schalten Reputation-Slider im Piloten-Profil und Test-Befehle frei.
