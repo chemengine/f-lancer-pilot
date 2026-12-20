@@ -2,6 +2,13 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
+## v0.5.2 – 2026-12-20 (Update 115)
+
+Protokoll-Version: `17`
+
+### Editor & World
+- Neue Charaktere starten nun abhaengig vom aktiven Mod angedockt auf der konfigurierten Start-Station (oder per Zufall auf einer intakten Station im Startsystem). Im System- und Universums-Editor lassen sich Spawn-System und Start-Stationen direkt festlegen und sind deutlich hervorgehoben.
+
 ## v0.5.1 – 2026-12-20 (Updates 113–114)
 
 Protokoll-Version: `17`

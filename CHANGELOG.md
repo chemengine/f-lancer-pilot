@@ -3,6 +3,13 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
+## [v0.5.2] – 2026-12-20 (Update 115)
+Protokoll-Version: `17`
+
+### Update 115 – Mod-abhaengiger Spawn, Start-Station-Flag & Editor-Markierungen (2026-12-20) `[Editor & World]`
+- **Dev:** shared/system_data.gd (StationDef.is_spawn_station + get_spawn_stations), shared/data_registry.gd (default_system_source, set_default_system, clear_mod_default_system, has_explicit_write_default_system), server/account_manager.gd & server/save_manager.gd (dynamisches Startsystem statt sirius_01), server/server_main.gd (_pick_new_game_spawn_station: angedockter Start auf markierter Start-Station mit Zufalls-Fallback), tools/system_editor_panel.gd, tools/universe_editor_panel.gd & tools/content_editor.gd (Spawn-System/Mod-Override, Start-Station-Checkbox, deutliche 2D-Karten-/Listen-Markierungen und Status-Banner).
+- **User:** Neue Charaktere starten nun abhaengig vom aktiven Mod angedockt auf der konfigurierten Start-Station (oder per Zufall auf einer intakten Station im Startsystem). Im System- und Universums-Editor lassen sich Spawn-System und Start-Stationen direkt festlegen und sind deutlich hervorgehoben.
+
 ## [v0.5.1] – 2026-12-20 (Updates 113–114)
 Protokoll-Version: `17`
 
