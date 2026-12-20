@@ -3,11 +3,49 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
-## [Unreleased] (Updates 95–107)
+## [Unreleased] (Updates 95–112)
+
+### Update 112 – Auto-Start fuer Story-Missionen & Jump-Gate-Anker in Missions-Runtime/Validator (2026-12-20) `[Story & Missions-System]`
+- **Dev:** server/mission_runtime.gd (auto_start_enabled, _can_auto_start_mission, _try_auto_start_missions_for_event, _try_auto_start_continuous_missions, _resolve_anchor_pos_in_system fuer Station/MobileStation/JumpGate/JumpHole/Prop in Zone-/Scan-Triggern & Wegpunkten), server/server_main.gd (auto_start_enabled aktivieren, on_player_docked bei angedocktem Login-Spawn, Gate-/Hole-/MobileStation-Anker in _resolve_runtime_spawn_pos), tools/narrative_validator.gd (anchors_by_sys/all_anchors fuer Jump-Gates & Jump-Holes bei Positions-/Fokus-Referenzen), tools/mission_cue_inspector.gd (Hinweistexte fuer Station-/Gate-IDs).
+- **User:** Story-Missionen (inkl. Origins of GMG beim Andocken auf Yukawa und Folge-Kapitel) starten nun automatisch beim passenden Ereignis; Sprungtore und Sprungloecher funktionieren jetzt korrekt als Missions-Wegpunkte, Zonen- und Spawn-Anker ohne Validator-Fehler.
+
+### Update 111 – Mehrere Sonnen, Mod-Loeschsystem, Raster-Sichtbarkeit & Tradelane-Auto-Benennung (2026-12-20) `[Editor & Weltbau]`
+- **Dev:** Part 1: shared/data_registry.gd (Mod-Tombstones via deleted_entries.json fuer Loeschen/Umbenennen im Mod-Overlay), shared/system_data.gd (suns-Array mit abwaertskompatiblem sun-Property, suggest_trade_lane_name nach Prio Planeten>Jumpgates>Stationen), shared/world/system_builder.gd, client/ui/star_map.gd, client/ui/client_main.gd (Multi-Sun-Support).
+- **Dev:** Part 2: tools/system_editor_panel.gd (Multi-Sun-UI, kontraststaerkeres Raster, Y=0 bei Platzierung/Drag + Alle-Y=0-Button, Tradelane-Auto-Benennung inkl. Live-Update/Sammelbutton, System-ID-Umbenennung ohne Kopie), tools/universe_editor_panel.gd (kontraststaerkeres Raster, Multi-Sun-Radius, Sprung-Referenz-Update bei Umbenennung), tools/content_editor.gd, tools/mission_editor_panel.gd, tools/info_object_editor_panel.gd (Umbenennung loescht alte ID statt Kopie).
+- **User:** Sternensysteme unterstuetzen jetzt mehrere Sonnen, und das Loeschen von Basisspiel-Eintraegen in Mods bleibt dauerhaft erhalten.
+- **User:** System- und Universums-Editor zeigen ein deutlicheres Raster, unterstuetzen mehrere Sonnen, platzieren Objekte auf Hoehe 0, benennen Tradelanes automatisch nach nahen Planeten/Toren/Stationen und loeschen bzw. benennen Eintraege in Mods ohne ungewollte Kopien um.
+
+### Update 110 – Fraktions-Graph-Editor, Regionen-System und Editor-Zoom-Fix (2026-12-20) `[Editor & World]`
+- **Dev:** Teil 1: DataRegistry (regions, faction_graph, Station->System->Region-Cache, Save/Delete-APIs), EconomyManager (regionale Preis-Multiplikatoren), PatrolManager (relations-Matrix & default_ship_id), MissionRuntime (Regions-Fallbacks & rvars), data/universe.json (initialer regions-Block).
+- **Dev:** Teil 2: Neues Node- & Bubble-Editor-Panel tools/faction_editor_panel.gd mit Fraktions-Nodes, skalierbaren Gruppen-Bubbles, Faction/Bubble-Verbindungen, automatischer Reputationsberechnung (allies/enemies/relations/default_rep) und Reputations-Matrix.
+- **Dev:** Teil 3: Regions-Editor in tools/universe_editor_panel.gd (Regions-Liste, Inspektor fuer Basis-/Waren-Preismultiplikatoren, Standard-Piraten & Standard-Lawfuls, Karten-Highlight) und Regions-Dropdown + Patrouillen-Schnellauswahl in tools/system_editor_panel.gd.
+- **Dev:** Teil 4: Fraktionen-Tab in tools/content_editor.gd integriert; Creator-Window-Zoom auf CONTENT_SCALE_MODE_DISABLED mit speicherbarem UI-Zoom-Selector (75%-150%/Auto) umgestellt; Flow-Toolbars und flexible HSplitContainer in content_editor.gd, universe_editor_panel.gd, system_editor_panel.gd, mission_editor_panel.gd und info_object_editor_panel.gd.
+- **User:** Regionen koennen nun eigene Preis-Grundwerte sowie Standard-Piraten und Standard-Lawfuls definieren, die automatisch in Handel und Auftraege einfliessen.
+- **User:** Neuer visueller Fraktions-Editor mit Nodes, Gruppen-Bubbles und automatischer Berechnung von Fraktions-Beziehungen.
+- **User:** Regionen lassen sich nun direkt im Universums-Editor anlegen, farblich markieren und mit Preis-Grundwerten sowie Standard-Piraten/-Lawfuls konfigurieren.
+- **User:** Der Content-Editor skaliert nun sauber innerhalb der Fenstergrenzen (inkl. einstellbarem UI-Zoom) und enthaelt den neuen Tab 'Fraktionen (Graph)'.
+
+### Update 109 – Alte Test-Missionen entfernt & Standard-Nebenmissionen im Missionseditor (2026-12-20) `[Missionen]`
+- **Dev:** shared/defs/mission_graph_def.gd & server/mission_runtime.gd: Optionales board-Schema, instanziierbare Standard-Auftraege, dynamische Platzhalter ($current_system, $target_system, $home_station, $dest_station, $random_zone, $board_faction), collect_loot-Trigger, enter_zone hold_seconds, grant_credits & roll_random Cues sowie Auftragsbrett-Generator.
+- **Dev:** server/mission_manager.gd, server/quest_manager.gd, server/side_mission_manager.gd, shared/defs/quest_def.gd, data/quests/ und mission_test_runtime_105/106 entfernt; server/server_main.gd, shared/data_registry.gd, client/ui/client_main.gd & coop_ui.gd vollstaendig auf MissionRuntime (inkl. Auftragsbrett, Loot-Spawns, Plattformen und sauberem Leerzustand ohne Start-Mission) umgestellt.
+- **Dev:** tools/mission_cue_inspector.gd, tools/mission_editor_panel.gd & tools/narrative_validator.gd: Auftragsbrett-Sektion (board) im Missions-Inspektor, Button '+ Standard-Auftrag (Board)', [STD]/[BOARD]-Kennzeichnung, dynamische Platzhalter ($current_system, $target_system, $board_faction, $random_zone, $home_station, $dest_station), collect_loot, hold_seconds, grant_credits, roll_random sowie erweiterte Spawn-Optionen und Validator-Unterstuetzung.
+- **Dev:** data/missions/mission_std_*.json (+ _texts.json): Alle 11 generischen Nebenmissionen (Piraten-Patrouille, VIP, 2-Wellen-Patrouille, Notsignal-Zufallsevent, Waffenplattformen, Artefakt-Fracht, Mini-Boss Gunship, Scan-Erkundung, Titan-Mining, Kurierflug, Inter-System-Einsatz) als bearbeitbare Editor-Graphen migriert; tools/index_summaries.json bereinigt.
+- **Dev:** Fix server/server_main.gd: versehentlich mit _on_quest_action entfernte Variable _discovery_timer im Header wiederhergestellt.
+- **User:** Veraltete Test-Missionen werden entfernt und generische Stations-Auftraege vollstaendig in das neue Editor-Missionssystem ueberfuehrt.
+- **User:** Die alten Test- und Start-Missionen (u. a. Sektor-Sicherung) wurden entfernt; ein neues Spiel startet nun sauber ohne Alt-Mission.
+- **User:** Standard-Auftraege fuer das Stations-Auftragsbrett koennen jetzt direkt im Missionseditor erstellt, bearbeitet und ueberall im Universum verwendet werden.
+- **User:** Alle generischen Stations-Auftraege liegen jetzt als bearbeitbare Standard-Missionen im Missionseditor vor und koennen beliebig angepasst oder erweitert werden.
+- **User:** Startfehler beim Laden des Server-Skripts behoben.
+
+### Update 108 – Game-Editor (Teil 2): Info-Object-Editor, Validator/Linter & Dry-Run-Preview (2026-12-20) `[Editor]`
+- **Dev:** Neu: tools/narrative_validator.gd, tools/info_object_editor_panel.gd, tools/mission_dry_run_panel.gd. Erweitert: shared/data_registry.gd (list/delete Info-Objects & save/delete Consumables), server/mission_runtime.gd (Dry-Run Trigger-/Edge-Simulation), tools/mission_editor_panel.gd (Validator-Tab, Node-/Edge-Fokussierung, Dry-Run-Tab & aktive Node-Hervorhebung), tools/mission_cue_inspector.gd, tools/system_editor_panel.gd & tools/content_editor.gd (Info-Objects-Tab, Stations-/Info-Card-Auswahlhilfe).
+- **User:** Der Game-Editor bietet jetzt einen eigenen Info-Object-Editor inkl. Info-Card- und Stations-Verknuepfungshilfe, einen automatischen Validator mit Klick-Fokus auf Fehlerquellen sowie einen isolierten Dry-Run-Simulator zum schrittweisen Testen von Verzweigungsmissionen.
 
 ### Update 107 – Node-basierter Missionseditor, Cue-Inspektor & Auto-Layout (2026-12-19) `[Editor]`
 - **Dev:** tools/mission_editor_panel.gd, tools/mission_cue_inspector.gd, tools/mission_auto_layout.gd, tools/content_editor.gd, tools/test_mission_editor_107.gd, shared/defs/mission_graph_def.gd, shared/data_registry.gd: GraphEdit-Missionseditor als neuen Creator-Tab integriert (Start/Phase/If-Else/Koop-Entscheidung/Abschluss/Abbruch, kompakte Condition-Felder an Nodes & Edges), Cue- & Text-Inspektor fuer geordnete Cues, Medien/Koop-Unterbrechungsgrad, Blackboard/Ruf/Info-Fragmente und direkte Bearbeitung von mission_<id>_texts.json, deterministisches Auto-Layout mit partiellem Fallback fuer extern ergaenzte Nodes sowie strikte 3-Datei-Speicherung.
+- **Dev:** Fix in tools/mission_cue_inspector.gd (_get_fragment_options): InfoFragmentDef-Zugriff auf fragment_id/id abgesichert.
 - **User:** Der Game-Editor bietet jetzt einen visuellen, Node-basierten Missionseditor mit Inspektor fuer Cues, Trigger und Texte sowie automatischem Layout fuer nicht-lineare Koop-Missionen.
+- **User:** Fehler beim Auswaehlen von Missions-Nodes mit Info-Fragment-Cues im Editor behoben.
 
 ### Update 106 – Missions-Runtime Teil 2: Cue-Sequenzer, Koop-Medien, Entscheidungen & Musik-Override (2026-12-19) `[Gameplay]`
 - **Dev:** PROTOCOL_VERSION 13->14 (shared/network_config.gd, shared/net_sync.gd); Cue-Sequenzer mit delay/comm/voice_line/image_2d/scene_3d/music_override sowie Abbruch bei Node-Wechsel/Abort, 3D-Ready-Check und Koop-Entscheidungssystem (decision-Node mit Timeout/Host-Fallback/Disconnect-Schutz) in server/mission_runtime.gd & server/server_main.gd; AudioManager Prioritaets-Override & Voice-Playback (client/audio/audio_manager.gd, data/audio_config.json); MissionMediaOverlay (client/ui/mission_media_overlay.gd) in coop_ui.gd & client_main.gd inkl. Tod-Rueckfall; Testmission test_runtime_106 + Headless-Test tools/test_mission_runtime_106.gd.

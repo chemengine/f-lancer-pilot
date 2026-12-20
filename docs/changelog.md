@@ -2,7 +2,7 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
-## Änderungen in Entwicklung (Updates 95–107)
+## Änderungen in Entwicklung (Updates 95–112)
 
 ### Dev-Tools & UI
 - Optionale Developer Options im Einstellungsmenü schalten Reputation-Slider im Piloten-Profil und Test-Befehle frei.
@@ -41,6 +41,11 @@
 ### Missionen
 - Erster Teil der neuen Missions-Engine: Nicht-lineare JSON-Missionen mit echten Spielwelt-Triggern (Anflugzonen, Scannen, Andocken, Ziele zerstoeren, Timer), If/Else-Verzweigungen, Lexikon-Freischaltungen, Koop-Synchronisation (inkl. Late-Join), Speichern/Laden sowie kompakter Missionsziel-Anzeige im HUD.
 - Fehlerbereinigung beim automatisierten Missions-Testlauf.
+- Veraltete Test-Missionen werden entfernt und generische Stations-Auftraege vollstaendig in das neue Editor-Missionssystem ueberfuehrt.
+- Die alten Test- und Start-Missionen (u. a. Sektor-Sicherung) wurden entfernt; ein neues Spiel startet nun sauber ohne Alt-Mission.
+- Standard-Auftraege fuer das Stations-Auftragsbrett koennen jetzt direkt im Missionseditor erstellt, bearbeitet und ueberall im Universum verwendet werden.
+- Alle generischen Stations-Auftraege liegen jetzt als bearbeitbare Standard-Missionen im Missionseditor vor und koennen beliebig angepasst oder erweitert werden.
+- Startfehler beim Laden des Server-Skripts behoben.
 
 ### Gameplay
 - Missionen koennen nun zeitlich geordnete Funksprueche und Sprachzeilen im Flug abspielen, lokale 2D-Terminals beim Andocken anzeigen, 3D-Sequenzen mit Gruppen-Bereitschafts-Check starten, gemeinsame Koop-Entscheidungen mit Abstimmung treffen und phasenabhaengige Missionsmusik einspielen.
@@ -48,6 +53,21 @@
 
 ### Editor
 - Der Game-Editor bietet jetzt einen visuellen, Node-basierten Missionseditor mit Inspektor fuer Cues, Trigger und Texte sowie automatischem Layout fuer nicht-lineare Koop-Missionen.
+- Fehler beim Auswaehlen von Missions-Nodes mit Info-Fragment-Cues im Editor behoben.
+- Der Game-Editor bietet jetzt einen eigenen Info-Object-Editor inkl. Info-Card- und Stations-Verknuepfungshilfe, einen automatischen Validator mit Klick-Fokus auf Fehlerquellen sowie einen isolierten Dry-Run-Simulator zum schrittweisen Testen von Verzweigungsmissionen.
+
+### Editor & World
+- Regionen koennen nun eigene Preis-Grundwerte sowie Standard-Piraten und Standard-Lawfuls definieren, die automatisch in Handel und Auftraege einfliessen.
+- Neuer visueller Fraktions-Editor mit Nodes, Gruppen-Bubbles und automatischer Berechnung von Fraktions-Beziehungen.
+- Regionen lassen sich nun direkt im Universums-Editor anlegen, farblich markieren und mit Preis-Grundwerten sowie Standard-Piraten/-Lawfuls konfigurieren.
+- Der Content-Editor skaliert nun sauber innerhalb der Fenstergrenzen (inkl. einstellbarem UI-Zoom) und enthaelt den neuen Tab 'Fraktionen (Graph)'.
+
+### Editor & Weltbau
+- Sternensysteme unterstuetzen jetzt mehrere Sonnen, und das Loeschen von Basisspiel-Eintraegen in Mods bleibt dauerhaft erhalten.
+- System- und Universums-Editor zeigen ein deutlicheres Raster, unterstuetzen mehrere Sonnen, platzieren Objekte auf Hoehe 0, benennen Tradelanes automatisch nach nahen Planeten/Toren/Stationen und loeschen bzw. benennen Eintraege in Mods ohne ungewollte Kopien um.
+
+### Story & Missions-System
+- Story-Missionen (inkl. Origins of GMG beim Andocken auf Yukawa und Folge-Kapitel) starten nun automatisch beim passenden Ereignis; Sprungtore und Sprungloecher funktionieren jetzt korrekt als Missions-Wegpunkte, Zonen- und Spawn-Anker ohne Validator-Fehler.
 
 ## v0.2.1 – 2026-12-16 (Updates 82–94)
 
