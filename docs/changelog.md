@@ -2,6 +2,43 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
+## v0.5.3 – 2026-12-21 (Updates 116–125)
+
+Protokoll-Version: `23`
+
+### Creator & Modding
+- Mods unterstuetzen jetzt Abhaengigkeiten (z.B. 215AS auf Basis von 800AS) sowie ZIP-/Ordner-Import und -Export; der Creator erkennt die genaue Herkunft aller Inhalte.
+- Im Creator lassen sich Mods nun direkt als ZIP oder Ordner importieren/exportieren, Abhaengigkeiten pflegen, Objekte nach Scope filtern, inkl. Assets in Mods kopieren und vor dem Loeschen auf Cross-Mod-Referenzen pruefen.
+- Alle Creator-Bereiche (Systeme, Fraktionen, Missionen, Info-Objects) zeigen nun einheitliche Mod-/Override-Badges und warnen vor dem Loeschen bei Cross-Mod-Referenzen.
+- Die Mod-Stack-Anzeige wird nicht mehr abgeschnitten und der Universums-Editor zeigt nun direkt in Liste, Karte und Inspektor an, ob Systeme aus dem Basisspiel oder einem Mod stammen.
+
+### Multiplayer
+- Server lassen sich jetzt ueber eine eigene server_config.json mit Server-Name, Passwortschutz, PvP-Modus und Admin-Rechten konfigurieren; jeder Account erhaelt eine eindeutige Account-UUID (einsehbar per /whoami).
+- Startfehler beim Laden der Server-Konfiguration behoben.
+- Vorbereitung fuer den vereinfachten Coop-Start: Automatisches lokales Pilotenprofil mit 1 Charakter pro Spielstand, lokale Server-Abschottung (Solo) und Umbenennen von Spielstaenden.
+- Neues Spiel und lokale Spielstaende starten jetzt direkt ohne Login-, Passwort- oder Charakter-Dialog; Pilotenname, Spielstand-Umbenennung und optionale Coop-Freigabe sind direkt im Hauptmenue bzw. Pausenmenue erreichbar.
+- Aenderungen in den Standard-Mods im Hauptmenue bleiben jetzt auch nach 'Neu laden' und beim Oeffnen von 'Mit Mods...' erhalten. '+ Neues Spiel' startet standardmaessig ohne Mods.
+- Die Spielerliste ([F8] / Spieler-Icon) zeigt jetzt alle verbundenen Piloten live mit aktuellem System, Dock-Status und Gruppen-Tag an. Einzelne Spieler lassen sich lokal muten (Chat ausblenden) oder blockieren (Chat, geteilte Wegpunkte, Beacons und Map-Pings ausblenden).
+- Grundlage fuer Spielergruppen (Einladungen, Leitung, Kick/Promote, Gruppen-Beutepool mit Need/Greed) sowie Team-Vorbereitung fuer spaetere PvPvE-Missionen geschaffen.
+- Gruppenverwaltung, Gruppen-Chat (/g), gruppenbasiertes Wegpunkt-/Beacon-/Ping-/Intel-Sharing, lokales Credit-Sharing, Friendly-Fire-Schutz sowie Stations-Beutepool (Need/Greed) serverseitig aktiv.
+- Gruppen-Statusbalken im HUD, Einladungs-Banner, Stations-UI fuer den Need/Greed-Beutepool sowie Gruppenverwaltung direkt in der Online-Spielerliste hinzugefuegt.
+- Spielergruppen vollstaendig im Client verfuegbar: Gruppen-Tag in Chat & HUD, Gruppen-Statusbalken, menschliche Spieler dauerhaft in den wichtigen Kontakten, Stations-Tab fuer Need/Greed-Beute sowie gruppenabhaengige Ping-/Beacon-Optionen.
+
+### UI
+- Die Menueleiste oben rechts wurde neu geordnet und auf durchgaengige Schnelltasten gelegt: F5 Logbuch, F6 Karte, F7 Inventar, F8 Profil, F9 Info-Inspektor, F10 Spieler, F11 Lexikon. Das Entwickler-Debug-Panel ist nicht mehr an F10 gebunden, sondern ueber die Optionen (bei aktivierten Developer Options) erreichbar.
+
+### Combat & PvP
+- PvP-Regelwerk erweitert: Server-Optionen fuer PvP-Modus, Gruppen-Friendly-Fire und Safe Zones. Stationen besitzen standardmaessig eine 2000-m-Safe-Zone (im System-Editor anpassbar) sowie manuell platzierbare Safe- und PvP-Zonen; Schutz gilt auch fuer Splash-Damage, Minen und Flak.
+
+### Chat & Social
+- Chat um Fluestern (/w, /r), Kanal-Filter (Alle, Global, System, Gruppe, Whisper), Einzelspieler-Filter, Rechtsklick-Kontextmenue auf Spielernamen im Chat-Verlauf sowie Whisper- und Filter-Aktionen direkt in der Online-/Offline-Spielerliste erweitert; blockierte Whispers werden still verworfen.
+
+### Multiplayer & Handel
+- Spieler koennen nun direkt miteinander handeln (Credits, Fracht, unbestueckte Ausruestung & Verbrauchsgueter). Handelsanfragen koennen jederzeit auch im Flug fuer jede bekannte Station im Universum gestellt und bestaetigt werden. Im neuen Stations-Handelsraum lassen sich bestaetigte Verabredungen inkl. Partnerstatus abarbeiten sowie Spontanhandel mit angedockten Piloten (in der gleichen Gruppe per Direktstart) ueber einen sicheren Two-Phase-Commit mit Lock-Reset und Sicherheitsfrist abschliessen.
+
+### Multiplayer & Sicherheit
+- Server-Admins koennen Stoerer jetzt per /kick und /ban (dauerhaft auf Account-UUID) entfernen sowie Sperren ueber /bans und /unban verwalten. Zusaetzlich protokolliert der Server Moderationsaktionen und Auffaelligkeiten automatisch in einer Logdatei (einsehbar per /modlog und /anomalies).
+
 ## v0.5.2 – 2026-12-20 (Update 115)
 
 Protokoll-Version: `17`
