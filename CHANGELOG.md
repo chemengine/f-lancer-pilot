@@ -3,6 +3,9 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
+## [v0.5.4] – 2026-12-22
+Protokoll-Version: `25`
+
 ## [v0.5.3] – 2026-12-22 (Updates 116–132)
 Protokoll-Version: `25`
 

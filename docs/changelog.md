@@ -2,6 +2,12 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
+## v0.5.4 – 2026-12-22
+
+Protokoll-Version: `25`
+
+- Interne Verbesserungen und Fehlerbehebungen.
+
 ## v0.5.3 – 2026-12-22 (Updates 116–132)
 
 Protokoll-Version: `25`
