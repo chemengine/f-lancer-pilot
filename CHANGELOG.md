@@ -3,10 +3,7 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
-## [v0.5.4] – 2026-12-22
-Protokoll-Version: `25`
-
-## [v0.5.3] – 2026-12-22 (Updates 116–132)
+## [v0.5.4] – 2026-12-22 (Updates 126–132)
 Protokoll-Version: `25`
 
 ### Update 132 – Infocard Overhaul (Teil 4: Lexikon & Nav-Map-Verzahnung) (2026-12-22) `[UI & Gameplay]`
@@ -44,6 +41,9 @@ Protokoll-Version: `25`
 ### Update 126 – Traktorstrahl-Loot-Aufnahme & typisierte Array-Zuweisungen behoben (2026-12-22) `[Bugfix]`
 - **Dev:** server/server_main.gd (_on_tractor_requested, _recompute_and_sync_group_reputation, _on_group_loot_item_resolved), server/group_manager.gd (get_peer_group_members) und tools/mod_scope_analyzer.gd (analyze_delete_impact): ternaere Zuweisungen/Rueckgaben mit untypisierten Array-Literalen ([] / [pid]) auf explizit typisierte Array[int]/Array[String]-Zweige umgestellt.
 - **User:** Fehler behoben, durch den Frachtcontainer per Traktorstrahl nicht mehr aufgenommen werden konnten, wenn man nicht in einer Gruppe war; zusaetzlich Login-Skriptfehler bei der Gruppen-Reputation beseitigt.
+
+## [v0.5.3] – 2026-12-21 (Updates 116–125)
+Protokoll-Version: `23`
 
 ### Update 125 – Basis-Moderation (/kick, /ban) & Server-Anomalie-Logging (2026-12-21) `[Multiplayer & Sicherheit]`
 - **Dev:** server/moderation_logger.gd (neu): Persistentes Moderations-/Anomalie-Log unter <save_root>/logs/server_moderation.log mit 2-MB-Rotation, Ringbuffer sowie Input-Flood-/NaN-, Chat-Spam- und Login-Fehlversuchs-Pruefungen. server/server_config.gd: set_ban() optional um target_name erweitert. server/server_main.gd: Graceful-Disconnect-Queue, Admin-Befehle /kick, /ban (auf Account-UUID, online & offline), /unban, /bans, /modlog, /anomalies sowie Anomalie-Hooks in Login, Input, Chat, Docking, Sprungtoren, Handel und Debug-RPCs. client/ui/client_main.gd: Anzeige des konkreten Kick-/Ban-Grundes im Disconnect-/Menue-Status.
