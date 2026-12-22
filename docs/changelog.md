@@ -2,6 +2,16 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
+## v0.5.5 – 2026-12-22 (Update 133)
+
+Protokoll-Version: `25`
+
+### Multiplayer & Bugfixes
+- Gruppen-Friendly-Fire (bei deaktiviertem FF) loest keine Kampfmusik mehr aus, guenstige Standard-Handelswaren landen direkt im eigenen Frachtraum statt im Gruppenloot-Pool, andere Piloten erhalten beim Beitreten eine Benachrichtigung, und Stations-Handel zwingt den Handelspartner nicht mehr automatisch in die Handelsmaske.
+- Geteilte Wegpunkte erscheinen nun sofort auf Karte, HUD und Kontaktliste, lassen sich per Rechtsklick auf der Sternenkarte teilen und aktualisieren sich beim Verschieben (ebenso wie geteilte Beacons) in Echtzeit fuer Gruppenmitglieder. Eigene Wegpunkte und Beacons sind einheitlich blau, geteilte Wegpunkte und Gruppen-Beacons violett.
+- Der Chat blendet sich wieder zuverlaessig automatisch aus und unterscheidet Nachrichten farblich (Blau = eigene, Violett = Gruppe, Weiss = Admin/Server/System). Der Scrollbalken im Haendler/Inventar springt nach Kaeufen nicht mehr zurueck, und geteilte oder gehandelte Infocards erzeugen nun eine sichtbare Benachrichtigung.
+- Auftraege und Missionen werden nun automatisch mit der gesamten Gruppe geteilt (inkl. HUD-Wegpunkt, Logbuch, gemeinsamem Fortschritt bei Zonen/Scans/Kaempfen, Belohnung und Weiterfuehrung bei Gruppenwechsel oder Disconnect).
+
 ## v0.5.4 – 2026-12-22 (Updates 126–132)
 
 Protokoll-Version: `25`

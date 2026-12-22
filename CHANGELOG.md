@@ -3,6 +3,19 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
+## [v0.5.5] – 2026-12-22 (Update 133)
+Protokoll-Version: `25`
+
+### Update 133 – MP-Testfixes Teil 4: Gruppen-Teilung fuer Missionen (2026-12-22) `[Multiplayer & Bugfixes]`
+- **Dev:** client/ui/client_main.gd: Projektil-Feindlichkeit fuer Hit-Musik getrackt (kein Battle-Music-Trigger mehr bei blockiertem Gruppen-FF); server/server_main.gd: Gruppenloot-Wertschwelle ($1000) fuer normale Commodities, Join/Leave-Benachrichtigungen an Online-Spieler, auto_open_room=false fuer Handelspartner beim Sitzungsstart.
+- **Dev:** server/server_main.gd, client/ui/star_map.gd, client/ui/coop_ui.gd, client/ui/flight_hud.gd, client/ui/client_main.gd: Direkte Uebernahme geteilter Wegpunkte (inkl. _ensure_star_map-Hydrierung), Rechtsklick-Teilen einzelner Wegpunkte/Routen in der Navmap, gedrosselter Echtzeit-Sync beim Verschieben geteilter Wegpunkte & Beacons ohne Chat-/Notice-Spam, einheitliche Farbcodierung (Blau=eigen, Violett=geteilt).
+- **Dev:** client/ui/coop_ui.gd: Chat-Input-Blur bei Aussenklick/ESC und skalierungsunabhaengige Hover-Pruefung fuer _step_chat_autohide, Chat-Farbcodierung (Blau=eigen, Violett=Gruppe, Weiss=Admin/Server/System/CMD), remove_child vor queue_free sowie stabiles Multi-Frame-Scroll-Restore (inkl. vbar.changed) im Inventar/Haendler/Bar, Infocard-Notice auch bei bekannten Karten; server/server_main.gd: Server-Notifications bei Gruppen-Lexikon-Sync und notify_infocard_received bei Infocard-Direkthandel.
+- **Dev:** server/mission_runtime.gd: owner_group_id bei accept_board_offer gesetzt, Gruppen-Board-Aufloesung in get_peer_board_mission_id, Gruppen-Berechtigung fuer Logbuch, HUD-Tracker, Zonen- & Scan-Trigger, bind_group_board_missions/unbind_peer_from_group_mission sowie Owner-Uebergabe bei Disconnect; server/server_main.gd: Gruppen-Sync bei Annahme, Abbruch, Abschlussbelohnung (Rep/Log/HUD) sowie Gruppen-Beitritt/Verlassen/Kick/Disconnect.
+- **User:** Gruppen-Friendly-Fire (bei deaktiviertem FF) loest keine Kampfmusik mehr aus, guenstige Standard-Handelswaren landen direkt im eigenen Frachtraum statt im Gruppenloot-Pool, andere Piloten erhalten beim Beitreten eine Benachrichtigung, und Stations-Handel zwingt den Handelspartner nicht mehr automatisch in die Handelsmaske.
+- **User:** Geteilte Wegpunkte erscheinen nun sofort auf Karte, HUD und Kontaktliste, lassen sich per Rechtsklick auf der Sternenkarte teilen und aktualisieren sich beim Verschieben (ebenso wie geteilte Beacons) in Echtzeit fuer Gruppenmitglieder. Eigene Wegpunkte und Beacons sind einheitlich blau, geteilte Wegpunkte und Gruppen-Beacons violett.
+- **User:** Der Chat blendet sich wieder zuverlaessig automatisch aus und unterscheidet Nachrichten farblich (Blau = eigene, Violett = Gruppe, Weiss = Admin/Server/System). Der Scrollbalken im Haendler/Inventar springt nach Kaeufen nicht mehr zurueck, und geteilte oder gehandelte Infocards erzeugen nun eine sichtbare Benachrichtigung.
+- **User:** Auftraege und Missionen werden nun automatisch mit der gesamten Gruppe geteilt (inkl. HUD-Wegpunkt, Logbuch, gemeinsamem Fortschritt bei Zonen/Scans/Kaempfen, Belohnung und Weiterfuehrung bei Gruppenwechsel oder Disconnect).
+
 ## [v0.5.4] – 2026-12-22 (Updates 126–132)
 Protokoll-Version: `25`
 
