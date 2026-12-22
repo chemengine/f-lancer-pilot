@@ -3,8 +3,44 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
-## [v0.5.3] – 2026-12-21 (Updates 116–125)
-Protokoll-Version: `23`
+## [v0.5.3] – 2026-12-22 (Updates 116–132)
+Protokoll-Version: `25`
+
+### Update 132 – Infocard Overhaul (Teil 4: Lexikon & Nav-Map-Verzahnung) (2026-12-22) `[UI & Gameplay]`
+- **Dev:** Neu: shared/defs/infocard_helper.gd; Erweitert: shared/world_state.gd (sold_info_by_faction), server/save_manager.gd (persisted_loot, infocards, lexicon_entries, unlocked_access_keys), server/system_instance.gd (Loot-Meta & Persistenz), shared/net_sync.gd & shared/network_config.gd (PROTOCOL_VERSION 25), data/consumables.json (feste info_card_*-Haendlerslots entfernt).
+- **Dev:** Neu: server/infocard_service.gd; Erweitert: server/server_main.gd (dynamische Drops, Bar-Angebote, Konsum/Alle-Lesen, Lexikon-Erzeugung, 1x Fraktionsverkauf, passives Sensor/Dock-Lexikon, Gruppen-Sync, Tod-Drops, Loot-Persistenz), server/group_manager.gd (Loot-Pool-Meta), server/trade_manager.gd (Infocard-P2P-Handel).
+- **Dev:** Erweitert: client/ui/coop_ui.gd (Tab Verbrauchsitems, feste Slots nur fuer Nanobots/Schildbatterien, dynamische Infocards Gruen/Orange, Alle neuen lesen, Fraktionsverkauf, gruene HUD-Alert-Punkte, Bar-Datenkauf), client/ui/client_main.gd, client/flight/loot_visuals.gd, client/ui/trade_panel.gd, client/ui/info_inspector.gd.
+- **Dev:** Erweitert: client/ui/lexicon_panel.gd (Objekt-Basisdaten, Geruechte mit ?, Tipps, Handelsrouten, Zugangscodes, Infocard erzeugen, ohne versteckte Gesamtanzahl), client/ui/star_map.gd (Rechtsklick/Info-Button Lexikoneintrag oeffnen & focus_on_world_object), client/ui/coop_ui.gd (bidirektionale Lexikon<->Nav-Map-Verdrahtung).
+- **User:** Grundlage fuer das neue Infocard-, Lexikon- und Loot-Persistenz-System gelegt; alte feste Info-Card-Slots wurden aus dem Ausruestungshaendler entfernt.
+- **User:** Infocards droppen nun dynamisch, koennen in Bars gekauft, im Inventar eingelesen, einmalig pro Fraktion verkauft, mit Spielern gehandelt und nach Schiffszerstoerung/Relogin geborgen werden.
+- **User:** Verbrauchsitems-Ansicht zeigt nun dynamische Infocards (Gruen = neu, Orange = bekannt) mit Lesen/Alle-neuen-lesen und Fraktionsverkauf, gruenen HUD-Benachrichtigungspunkten, kaufbaren Bar-Infocards und Infocard-Spielerhandel.
+- **User:** Lexikon zeigt nun Objekt-Basisdaten, Geruechte mit [?], Handelsrouten, Tipps und Zugangscodes, erlaubt das Erzeugen handelbarer Infocards direkt aus dem Lexikon und ist direkt mit der Sternenkarte verknuepft.
+
+### Update 131 – Kein weites Ausschwingen beim Wegfliegen aus Stations-Ausweichsphaeren (2026-12-22) `[Flugsteuerung & Autopilot]`
+- **Dev:** client/flight/ship_controller.gd (_apply_sphere_avoidance): Beim Aufenthalt innerhalb einer fremden Stations-Ausweichsphaere wird beim Wegfliegen (outward_dot >= 0 bzw. >= 0.35 in Hitbox-Naehe) nicht mehr ausgewichen; liegt die Station beim Abflug tatsaechlich im Weg, wird eng um den Hitbox-Schutzradius (dock_r + Puffer) ausgewichen statt ueber den 1K-Radius.
+- **User:** Autopilot fliegt beim Start oder Wegfliegen von einer Station direkt auf das Ziel zu, ohne weit auszuschwingen; Hindernisse im Weg werden weiterhin umflogen.
+
+### Update 130 – Korrekte radiale Sonnenbeleuchtung fuer alle Systemobjekte (2026-12-22) `[Fix]`
+- **Dev:** shared/world/system_builder.gd: Sonnenlichter in _build_celestial von statischem DirectionalLight3D auf ungedaempftes OmniLight3D (omni_range=1000000, omni_attenuation=0.0) an Sonnenposition umgestellt; gegenlaeufiges NebulaRimLight in _build_environment auf sonnenlose Systeme beschraenkt und Ambient-Energie leicht auf 0.55 angehoben.
+- **User:** Planeten, Stationen, Schiffe und Objekte im Weltraum werden nun immer auf der der Sonne zugewandten Seite korrekt beleuchtet.
+
+### Update 129 – Multi-Waypoints, einheitliche Objekt-Wegpunkte und Erreichen vs. Andocken (2026-12-22) `[Navigation & Missionen]`
+- **Dev:** Teil 1: PROTOCOL_VERSION 23->24; NetSync.sync_mission_state um waypoint_target_key & waypoint_action erweitert; MissionRuntime um _resolve_anchor_info_in_system, objektspezifische Annäherungsdistanzen sowie saubere Trennung Reach vs. Dock ergaenzt; ServerMain uebergibt Jump-Hop-Target-Keys; ShipController um stabile route_wp_id, Segment-Durchgangspruefung und Cruise-Erhalt beim Wegpunkt-Umschalten erweitert.
+- **Dev:** Teil 2: StarMap speichert target_key & stabile Wegpunkt-IDs, prüft Ankunft systembezogen mit Objektradien und zeichnet Objekt-Wegpunkte einheitlich ohne Duplikate; FlightHUD rendert objektgebundene Missions-/Routen-Wegpunkte als einzelne Raute; CoopUI vereinheitlicht _ensure_star_map() und Options-Getter; ClientMain synchronisiert _auto_waypoint_chain beim Start, steuert Multi-Waypoints stabil ueber route_wp_id, hakt Objekt-Wegpunkte bei Ankunft/Dock/Sprung ab und dedupliziert Kontaktliste & 3D-Picking.
+- **User:** Verbesserte Wegpunkt-Navigation: Das automatische Abfliegen mehrerer Wegpunkte bricht nicht mehr unterwegs ab, Zielobjekte wie Stationen und Sprungtore werden als einheitliche Wegpunkte behandelt und Missionsziele unterscheiden klar zwischen Erreichen und Andocken.
+- **User:** Multi-Waypoints und automatisches Wegpunkt-Abfliegen funktionieren wieder zuverlaessig (auch nach Neustart); Stationen, Sprungtore und andere Objekte erscheinen als einheitliche Wegpunkte ohne doppelte Eintraege in Karte, HUD und Kontaktliste.
+
+### Update 128 – Bar-Auftragsbrett & Barmann-Dialoge repariert (2026-12-22) `[Bugfix]`
+- **Dev:** server/mission_runtime.gd: Ungueltigen Zugriff sys.system_data.name durch sys.system_data.system_name in _build_board_offer_from_def ersetzt und MobileStation-Fallback ergaenzt. server/server_main.gd: _get_station_name um MobileStation-Fallback erweitert. client/ui/comm_window.gd: Interaktive Bar-/Barmann-Comms (allow_while_docked) auch im angedockten Zustand direkt abspielbar gemacht, waehrend regulaere Weltraum-Comms weiterhin bis zum Abdocken warten.
+- **User:** Das Auftragsbrett in der Stations-Bar zeigt wieder verfuegbare Missionen an und Gespraeche mit dem Barmann ueber Geruechte und lokale Lore werden wieder direkt angezeigt.
+
+### Update 127 – Verkauf gelooteter Handelsgueter & Commodity-ID-Normalisierung behoben (2026-12-22) `[Bugfix]`
+- **Dev:** data/loot_tables.json (Commodity-IDs auf commodity_*-Praefix vereinheitlicht); shared/data_registry.gd (resolve_commodity_id, Nutzung in get_commodity & roll_loot_table); server/economy_manager.gd (kanonische IDs in get_price/on_player_buy/on_player_sell); server/save_manager.gd (Auto-Migration bestehender Cargo-IDs beim Laden); server/server_main.gd (Kanonisierung in _on_tractor_requested, _on_group_loot_item_resolved, _on_buy_requested, _on_sell_requested inkl. Fehlermeldung bei unbekannter Ware, _on_mission_runtime_spawn_loot sowie Abschluss-Rueckmeldung in _on_commit_cargo_cart_requested); client/ui/coop_ui.gd (Marktpreis-Lookup ueber c_def.id).
+- **User:** Gelootete Handelsgueter (Solo & Gruppen-Beute sowie bereits im Frachtraum gespeicherte Alt-Beute) lassen sich nun wieder regulaer zum echten Stationspreis verkaufen; der Frachthaendler bestaetigt abgeschlossene Transaktionen jetzt auch direkt im Spiel.
+
+### Update 126 – Traktorstrahl-Loot-Aufnahme & typisierte Array-Zuweisungen behoben (2026-12-22) `[Bugfix]`
+- **Dev:** server/server_main.gd (_on_tractor_requested, _recompute_and_sync_group_reputation, _on_group_loot_item_resolved), server/group_manager.gd (get_peer_group_members) und tools/mod_scope_analyzer.gd (analyze_delete_impact): ternaere Zuweisungen/Rueckgaben mit untypisierten Array-Literalen ([] / [pid]) auf explizit typisierte Array[int]/Array[String]-Zweige umgestellt.
+- **User:** Fehler behoben, durch den Frachtcontainer per Traktorstrahl nicht mehr aufgenommen werden konnten, wenn man nicht in einer Gruppe war; zusaetzlich Login-Skriptfehler bei der Gruppen-Reputation beseitigt.
 
 ### Update 125 – Basis-Moderation (/kick, /ban) & Server-Anomalie-Logging (2026-12-21) `[Multiplayer & Sicherheit]`
 - **Dev:** server/moderation_logger.gd (neu): Persistentes Moderations-/Anomalie-Log unter <save_root>/logs/server_moderation.log mit 2-MB-Rotation, Ringbuffer sowie Input-Flood-/NaN-, Chat-Spam- und Login-Fehlversuchs-Pruefungen. server/server_config.gd: set_ban() optional um target_name erweitert. server/server_main.gd: Graceful-Disconnect-Queue, Admin-Befehle /kick, /ban (auf Account-UUID, online & offline), /unban, /bans, /modlog, /anomalies sowie Anomalie-Hooks in Login, Input, Chat, Docking, Sprungtoren, Handel und Debug-RPCs. client/ui/client_main.gd: Anzeige des konkreten Kick-/Ban-Grundes im Disconnect-/Menue-Status.

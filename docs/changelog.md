@@ -2,9 +2,9 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
-## v0.5.3 – 2026-12-21 (Updates 116–125)
+## v0.5.3 – 2026-12-22 (Updates 116–132)
 
-Protokoll-Version: `23`
+Protokoll-Version: `25`
 
 ### Creator & Modding
 - Mods unterstuetzen jetzt Abhaengigkeiten (z.B. 215AS auf Basis von 800AS) sowie ZIP-/Ordner-Import und -Export; der Creator erkennt die genaue Herkunft aller Inhalte.
@@ -38,6 +38,27 @@ Protokoll-Version: `23`
 
 ### Multiplayer & Sicherheit
 - Server-Admins koennen Stoerer jetzt per /kick und /ban (dauerhaft auf Account-UUID) entfernen sowie Sperren ueber /bans und /unban verwalten. Zusaetzlich protokolliert der Server Moderationsaktionen und Auffaelligkeiten automatisch in einer Logdatei (einsehbar per /modlog und /anomalies).
+
+### Bugfix
+- Fehler behoben, durch den Frachtcontainer per Traktorstrahl nicht mehr aufgenommen werden konnten, wenn man nicht in einer Gruppe war; zusaetzlich Login-Skriptfehler bei der Gruppen-Reputation beseitigt.
+- Gelootete Handelsgueter (Solo & Gruppen-Beute sowie bereits im Frachtraum gespeicherte Alt-Beute) lassen sich nun wieder regulaer zum echten Stationspreis verkaufen; der Frachthaendler bestaetigt abgeschlossene Transaktionen jetzt auch direkt im Spiel.
+- Das Auftragsbrett in der Stations-Bar zeigt wieder verfuegbare Missionen an und Gespraeche mit dem Barmann ueber Geruechte und lokale Lore werden wieder direkt angezeigt.
+
+### Navigation & Missionen
+- Verbesserte Wegpunkt-Navigation: Das automatische Abfliegen mehrerer Wegpunkte bricht nicht mehr unterwegs ab, Zielobjekte wie Stationen und Sprungtore werden als einheitliche Wegpunkte behandelt und Missionsziele unterscheiden klar zwischen Erreichen und Andocken.
+- Multi-Waypoints und automatisches Wegpunkt-Abfliegen funktionieren wieder zuverlaessig (auch nach Neustart); Stationen, Sprungtore und andere Objekte erscheinen als einheitliche Wegpunkte ohne doppelte Eintraege in Karte, HUD und Kontaktliste.
+
+### Fix
+- Planeten, Stationen, Schiffe und Objekte im Weltraum werden nun immer auf der der Sonne zugewandten Seite korrekt beleuchtet.
+
+### Flugsteuerung & Autopilot
+- Autopilot fliegt beim Start oder Wegfliegen von einer Station direkt auf das Ziel zu, ohne weit auszuschwingen; Hindernisse im Weg werden weiterhin umflogen.
+
+### UI & Gameplay
+- Grundlage fuer das neue Infocard-, Lexikon- und Loot-Persistenz-System gelegt; alte feste Info-Card-Slots wurden aus dem Ausruestungshaendler entfernt.
+- Infocards droppen nun dynamisch, koennen in Bars gekauft, im Inventar eingelesen, einmalig pro Fraktion verkauft, mit Spielern gehandelt und nach Schiffszerstoerung/Relogin geborgen werden.
+- Verbrauchsitems-Ansicht zeigt nun dynamische Infocards (Gruen = neu, Orange = bekannt) mit Lesen/Alle-neuen-lesen und Fraktionsverkauf, gruenen HUD-Benachrichtigungspunkten, kaufbaren Bar-Infocards und Infocard-Spielerhandel.
+- Lexikon zeigt nun Objekt-Basisdaten, Geruechte mit [?], Handelsrouten, Tipps und Zugangscodes, erlaubt das Erzeugen handelbarer Infocards direkt aus dem Lexikon und ist direkt mit der Sternenkarte verknuepft.
 
 ## v0.5.2 – 2026-12-20 (Update 115)
 
