@@ -2,6 +2,19 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
+## v0.5.6 – 2026-12-23 (Updates 124–139)
+
+Protokoll-Version: `26`
+
+### Fixes
+- Ruhigeres Fluggefuehl mit weniger Ruckeln und seitlichem Drift; dynamische Kamera-Distanz pro Schiffsgroesse sowie Erhalt von Zoom und Modus nach Jumpgate-Spruengen.
+- NPCs spawnen wieder mit aktiven Schilden (inkl. Kompatibilitaet fuer umbenannte Schild-IDs); Bar- und Space-Musik loopen nun ohne Unterbrechung.
+- Kontaktliste ausgelagert; Mauszeiger verschwindet nicht mehr hinter Kontextmenues oder Gruppeneinladungen; NPC-Kontakte zeigen Fraktion und Schiffsname; Handelsrouten-Tore erben die System-Fraktion und faerben sich nach Gesinnung.
+- Zentrale Meldungen und Funksprueche laufen nun sauber nacheinander ohne Ueberlappung; Gruppeneinladungen liegen frei darunter und der Mauszeiger bleibt ueber allen Screens, Popups und Dialogen sichtbar.
+- Geloeschte Gruppen-Wegpunkte werden nun bei allen Gruppenmitgliedern auf Karte, HUD und im Spielstand entfernt; Discovery- und Karten-Logik auf dem Server modularisiert.
+- Flugbewegung des eigenen Schiffs laeuft ruckelfrei mit lokaler Physik und serverseitiger Plausibilitaetspruefung; Kamera folgt dem interpolierten Schiff ohne Mikroruckler.
+- Bis zu 3 kurze Meldungen erscheinen nun gestapelt (neueste unten, automatisches Ausblenden nach max. 3,2 s) ohne gegenseitiges Blockieren mit dem Funkfenster.
+
 ## v0.5.5 – 2026-12-22 (Update 133)
 
 Protokoll-Version: `25`
@@ -11,6 +24,7 @@ Protokoll-Version: `25`
 - Geteilte Wegpunkte erscheinen nun sofort auf Karte, HUD und Kontaktliste, lassen sich per Rechtsklick auf der Sternenkarte teilen und aktualisieren sich beim Verschieben (ebenso wie geteilte Beacons) in Echtzeit fuer Gruppenmitglieder. Eigene Wegpunkte und Beacons sind einheitlich blau, geteilte Wegpunkte und Gruppen-Beacons violett.
 - Der Chat blendet sich wieder zuverlaessig automatisch aus und unterscheidet Nachrichten farblich (Blau = eigene, Violett = Gruppe, Weiss = Admin/Server/System). Der Scrollbalken im Haendler/Inventar springt nach Kaeufen nicht mehr zurueck, und geteilte oder gehandelte Infocards erzeugen nun eine sichtbare Benachrichtigung.
 - Auftraege und Missionen werden nun automatisch mit der gesamten Gruppe geteilt (inkl. HUD-Wegpunkt, Logbuch, gemeinsamem Fortschritt bei Zonen/Scans/Kaempfen, Belohnung und Weiterfuehrung bei Gruppenwechsel oder Disconnect).
+- Geteilte Gruppen-Wegpunkte spielen beim Empfang nun den Mission-Update-Sound ab.
 
 ## v0.5.4 – 2026-12-22 (Updates 126–132)
 

@@ -2,7 +2,7 @@
 
 Ein Freelancer-inspiriertes Co-op-Weltraumspiel mit dediziertem Headless-Server, modularem Schiffsausbau, Sternenkarte, integriertem Content-/System-Editor und Mehrspieler-Missionen.
 
-**Aktuelle Pilot-Version:** `v0.5.5`
+**Aktuelle Pilot-Version:** `v0.5.6`
 
 ## Download
 
@@ -10,10 +10,10 @@ Alle Builds sind portable Archive ohne Installer (entpacken und direkt starten).
 
 | Plattform | Paket | Start |
 | :--- | :--- | :--- |
-| **Windows (64-Bit)** | [F-Lancer-v0.5.5-windows.zip](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.5.5/F-Lancer-v0.5.5-windows.zip) | Entpacken und `F-Lancer.exe` starten |
-| **Linux Client (64-Bit)** | [F-Lancer-v0.5.5-linux.tar.gz](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.5.5/F-Lancer-v0.5.5-linux.tar.gz) | Entpacken und `./F-Lancer.x86_64` ausführen |
-| **Linux Dedicated Server** | [F-Lancer-v0.5.5-server-linux.tar.gz](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.5.5/F-Lancer-v0.5.5-server-linux.tar.gz) | Entpacken und `./start_server.sh` starten |
-| **Prüfsummen** | [SHA256SUMS.txt](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.5.5/SHA256SUMS.txt) | Optional zur Verifikation (`sha256sum -c`) |
+| **Windows (64-Bit)** | [F-Lancer-v0.5.6-windows.zip](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.5.6/F-Lancer-v0.5.6-windows.zip) | Entpacken und `F-Lancer.exe` starten |
+| **Linux Client (64-Bit)** | [F-Lancer-v0.5.6-linux.tar.gz](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.5.6/F-Lancer-v0.5.6-linux.tar.gz) | Entpacken und `./F-Lancer.x86_64` ausführen |
+| **Linux Dedicated Server** | [F-Lancer-v0.5.6-server-linux.tar.gz](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.5.6/F-Lancer-v0.5.6-server-linux.tar.gz) | Entpacken und `./start_server.sh` starten |
+| **Prüfsummen** | [SHA256SUMS.txt](https://github.com/chemengine/f-lancer-pilot/releases/download/v0.5.6/SHA256SUMS.txt) | Optional zur Verifikation (`sha256sum -c`) |
 
 Alle Versionen und Changelogs: [GitHub Releases](https://github.com/chemengine/f-lancer-pilot/releases)
 
@@ -21,7 +21,7 @@ Alle Versionen und Changelogs: [GitHub Releases](https://github.com/chemengine/f
     Die Pilot-Builds sind nicht kommerziell signiert. Falls Windows beim ersten Start eine SmartScreen-Meldung zeigt: **Weitere Informationen → Trotzdem ausführen**.
 
 !!! warning "Versionsgleichheit"
-    Server und alle Clients müssen exakt dieselbe Version (`v0.5.5`) nutzen. Bei Abweichungen weist der Server den Login mit der erwarteten Versionsnummer ab.
+    Server und alle Clients müssen exakt dieselbe Version (`v0.5.6`) nutzen. Bei Abweichungen weist der Server den Login mit der erwarteten Versionsnummer ab.
 
 ## Einstieg
 
