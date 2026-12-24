@@ -2,6 +2,29 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
+## v0.5.7 – 2026-12-24 (Updates 140–147)
+
+Protokoll-Version: `27`
+
+### Fixes
+- Neue Sprungtore zeigen mit der Anflugseite ins System und spawnen Schiffe seitlich in Ausflugrichtung; Tor-Hitboxen und dynamische Sicherheitsabstaende verhindern Kollisionen; Regionen koennen ein eigenes Standard-Jumpgate-Modell definieren.
+
+### Kampagne & Architektur
+- Koop-Kampagnen unterstuetzen jetzt verbuendete Fluegelmaenner, Eskort-Konvois, NPC-gegen-NPC-Gefechte, Seitenwechsel mitten im Kampf, Hüllen-Schwellen-Events und Abdock-Trigger fuer zusammenhaengende Story-Missionen.
+
+### Editor
+- Im System-Editor bleibt die 2D-Kartenansicht beim Verschieben von Objekten per Drag&Drop stabil; im Universums-Editor bleibt beim Aendern eines Verbindungstyps die bearbeitete Verbindung ausgewaehlt.
+- Im System-Editor bleiben Zoom und Kartenposition beim Speichern erhalten; beim Verlassen einer Seite oder beim System-/Mod-Wechsel warnt der Editor nun vor ungespeicherten Aenderungen (Speichern, Verwerfen oder Abbrechen).
+- Beim Speichern bleibt das ausgewaehlte Objekt im System-Editor und in den JSON-Tabs ausgewaehlt; Strg+S speichert jetzt in allen Editor-Ansichten und das Schliessen des Fensters warnt bei ungespeicherten Aenderungen.
+- Alle Standard-Editoren (Schiffe, Waffen, Equipment, Handelsgueter, Stationen und Sprungtore) zeigen jetzt ungespeicherte Aenderungen an und fragen vor dem Wechseln, Neuanlegen oder Schliessen nach.
+
+### Creator & Modding
+- Der Content-Editor bietet jetzt hoehere UI-Zoom-Stufen bis 250%, merkt sich Favoriten-Ordner im Dateidialog ueber Neustarts hinweg und erlaubt das Ausblenden/Loeschen von Basisspiel-Fraktionen innerhalb eigener Mods.
+
+### Bugfix
+- Stationen verkaufen Schiffe jetzt gezielt je nach Ausstattung, Region und Tech-Level. Freigeschaltete Fraktionshändler (ab Status Verbündet) bieten exklusive Fraktionsschiffe, Ausrüstung und bessere Handelspreise. In der Schiffsliste werden nun Vorschau-Icons angezeigt.
+- Behebt einen Ladefehler beim Oeffnen von Sternensystemen mit konfigurierten Stations-Schiffshaendlern.
+
 ## v0.5.6 – 2026-12-23 (Updates 124–139)
 
 Protokoll-Version: `26`

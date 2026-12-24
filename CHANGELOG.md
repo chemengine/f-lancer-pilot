@@ -3,6 +3,43 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
+## [v0.5.7] – 2026-12-24 (Updates 140–147)
+Protokoll-Version: `27`
+
+### Update 147 – Typkonvertierung fuer ship_dealer_ships in SystemData._parse_station (2026-12-24) `[Bugfix]`
+- **Dev:** shared/station_dealer_resolver.gd, client/ui/ship_dealer_panel.gd, shared/defs/ship_def.gd, shared/defs/equipment_def.gd, shared/defs/weapon_def.gd, shared/system_data.gd, shared/data_registry.gd, server/server_main.gd, server/patrol_manager.gd, server/infocard_service.gd, client/ui/ui_icons.gd, client/ui/coop_ui.gd, tools/system_editor_panel.gd, tools/content_editor.gd, tools/faction_editor_panel.gd, tools/universe_editor_panel.gd: Ziviler Schiffsverkauf (Standard aus, Regions-Pool + Techlevel + Stations-Overrides), Fraktionshändler (Standard aus, Freischaltung ab Verbündet mit exklusiven Schiffen/Equipment/Waffen & Handelsgut-Rabatten), Schiffs-Icon-Vorschau sowie Editor-Steuerelemente.
+- **Dev:** shared/system_data.gd (_parse_station): Konvertiert Rueckgabe von _to_str_array (PackedStringArray) sauber in Array[String] fuer StationDef.ship_dealer_ships.
+- **User:** Stationen verkaufen Schiffe jetzt gezielt je nach Ausstattung, Region und Tech-Level. Freigeschaltete Fraktionshändler (ab Status Verbündet) bieten exklusive Fraktionsschiffe, Ausrüstung und bessere Handelspreise. In der Schiffsliste werden nun Vorschau-Icons angezeigt.
+- **User:** Behebt einen Ladefehler beim Oeffnen von Sternensystemen mit konfigurierten Stations-Schiffshaendlern.
+
+### Update 146 – Editor UI-Zoom bis 250%, persistente FileDialog-Favoriten & Mod-Scope-Loeschen fuer Fraktionen (2026-12-24) `[Creator & Modding]`
+- **Dev:** tools/editor_file_dialog_prefs.gd (neu): Persistenz fuer FileDialog-Favoriten und Verlauf in user://editor_settings.cfg. tools/content_editor.gd: UI-Zoom-Presets bis 250% (Clamp 3.0) und Anbindung von EditorFileDialogPrefs an _file_dialog und _mod_io_dialog. shared/data_registry.gd: save_factions_data() markiert entfernte Basis-/Dependency-Fraktionen im Mod-Scope in deleted_entries.json (inkl. Reaktivierung bei Neuanlage) und _apply_deleted_entries_file() bereinigt zusaetzlich faction_graph. tools/faction_editor_panel.gd: _refresh_lists() nach dem Speichern und praeziser Ausblend-Hinweis.
+- **User:** Der Content-Editor bietet jetzt hoehere UI-Zoom-Stufen bis 250%, merkt sich Favoriten-Ordner im Dateidialog ueber Neustarts hinweg und erlaubt das Ausblenden/Loeschen von Basisspiel-Fraktionen innerhalb eigener Mods.
+
+### Update 145 – Unsaved-Changes-Schutz fuer alle Standard-JSON-Formulare im ContentEditor (2026-12-24) `[Editor]`
+- **Dev:** tools/content_editor.gd: Generisches Dirty-Tracking (_std_dirty, _std_dirty_lbl, _bind_std_dirty_signals) fuer Schiffe, Waffen, Equipment, Handelsgueter, Stationen und Sprungtore inkl. Datei-Picker, Multiplikator-Zeilen und Stations-Info-Links ergaenzt; _save_standard_form() liefert Erfolgsstatus; Listenwechsel (_on_item_selected via Key-Lookup), + Neu, Tab-/Mod-Wechsel und Fenster-Schliessen nutzen einheitlich den Speichern/Verwerfen/Abbrechen-Dialog.
+- **User:** Alle Standard-Editoren (Schiffe, Waffen, Equipment, Handelsgueter, Stationen und Sprungtore) zeigen jetzt ungespeicherte Aenderungen an und fragen vor dem Wechseln, Neuanlegen oder Schliessen nach.
+
+### Update 144 – Auswahl beim Speichern erhalten, Strg+S-Shortcut & Fenster-Schliessen-Schutz (2026-12-24) `[Editor]`
+- **Dev:** tools/system_editor_panel.gd: _load_system_into_editor behaelt bei preserve_view validierte Einzel-/Mehrfachauswahl inkl. Sub-Index bei; _sync_object_list_selection scrollt Auswahl sichtbar. tools/content_editor.gd: Globaler Strg+S-Shortcut (inkl. SpinBox.apply) fuer alle Editor-Tabs, Auswahl-Erhalt in _refresh_list/_on_save_clicked sowie NOTIFICATION_WM_CLOSE_REQUEST-Schutz ueber set_auto_accept_quit(false).
+- **User:** Beim Speichern bleibt das ausgewaehlte Objekt im System-Editor und in den JSON-Tabs ausgewaehlt; Strg+S speichert jetzt in allen Editor-Ansichten und das Schliessen des Fensters warnt bei ungespeicherten Aenderungen.
+
+### Update 143 – System-Editor Zoom-Erhalt beim Speichern & Schutz vor ungespeicherten Aenderungen (2026-12-24) `[Editor]`
+- **Dev:** tools/system_editor_panel.gd: preserve_view-Parameter fuer reload_systems/_load_system_into_editor eingefuehrt, damit Zoom/Pan beim Speichern erhalten bleiben; Dirty-Tracking (_dirty, _dirty_lbl, has_unsaved_changes, save_current_changes) sowie Speichern/Verwerfen/Abbrechen-Dialog bei Systemwechsel, Neu und Duplizieren ergaenzt. tools/content_editor.gd: Tab- und Mod-Wechsel pruefen vor dem Verlassen ungespeicherte Aenderungen (System-, Missions-, Fraktions-, Info-Object-Editor) mit 3-Wege-Dialog; erneuter Klick auf den aktiven Tab verwirft keine Daten mehr.
+- **User:** Im System-Editor bleiben Zoom und Kartenposition beim Speichern erhalten; beim Verlassen einer Seite oder beim System-/Mod-Wechsel warnt der Editor nun vor ungespeicherten Aenderungen (Speichern, Verwerfen oder Abbrechen).
+
+### Update 142 – System-Editor Drag&Drop-Ansicht stabilisiert & Universe-Editor Verbindungsfokus erhalten (2026-12-24) `[Editor]`
+- **Dev:** tools/system_editor_panel.gd: Inspector-ScrollContainer auf SCROLL_MODE_AUTO umgestellt, Dropdowns/Labels beschnitten, remove_child vor queue_free beim Inspector-Rebuild, redundanten Rebuild bei identischer Einzelauswahl vermieden und Pan-Flag-Guard ergaenzt. tools/universe_editor_panel.gd: _create_jump_connection sucht die neu erzeugte/konvertierte Verbindung bidirektional in _connections statt pauschal den letzten Index zu waehlen; _conn_list scrollt Auswahl sichtbar.
+- **User:** Im System-Editor bleibt die 2D-Kartenansicht beim Verschieben von Objekten per Drag&Drop stabil; im Universums-Editor bleibt beim Aendern eines Verbindungstyps die bearbeitete Verbindung ausgewaehlt.
+
+### Update 141 – Missions-Handler-Auslagerung & Koop-Kampagnen-Werkzeuge (2026-12-24) `[Kampagne & Architektur]`
+- **Dev:** server/mission_handler.gd & server/mission_campaign_helpers.gd angelegt; Missions-RPCs, Spawns und Kampagnen-KI (guard_anchor, follow_player, move_to, escort_group, attack_group, NPC-vs-NPC) aus server/server_main.gd ausgelagert; shared/ship/ship.gd um is_invulnerable/min_hull_ratio erweitert; shared/net_sync.gd (notify_ship_hostility_changed) & PROTOCOL_VERSION=27; server/mission_runtime.gd um group_in_zone, health_below, undock_station, order_group und set_group_invulnerable erweitert; tools/mission_cue_inspector.gd, tools/narrative_validator.gd und tools/mission_dry_run_panel.gd angepasst.
+- **User:** Koop-Kampagnen unterstuetzen jetzt verbuendete Fluegelmaenner, Eskort-Konvois, NPC-gegen-NPC-Gefechte, Seitenwechsel mitten im Kampf, Hüllen-Schwellen-Events und Abdock-Trigger fuer zusammenhaengende Story-Missionen.
+
+### Update 140 – Jumpgate-Ausrichtung, Hitbox-Erkennung, dynamische Offsets und Regions-Standardmodell (2026-12-23) `[Fixes]`
+- **Dev:** shared/data_registry.gd, shared/system_data.gd, shared/world/system_builder.gd, shared/ship/ship.gd, server/system_instance.gd, server/server_main.gd, client/flight/ship_controller.gd, client/ui/client_main.gd, tools/universe_editor_panel.gd, tools/system_editor_panel.gd, tools/content_editor.gd
+- **User:** Neue Sprungtore zeigen mit der Anflugseite ins System und spawnen Schiffe seitlich in Ausflugrichtung; Tor-Hitboxen und dynamische Sicherheitsabstaende verhindern Kollisionen; Regionen koennen ein eigenes Standard-Jumpgate-Modell definieren.
+
 ## [v0.5.6] – 2026-12-23 (Updates 124–139)
 Protokoll-Version: `26`
 
