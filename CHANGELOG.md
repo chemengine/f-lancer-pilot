@@ -3,6 +3,43 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
+## [v0.5.8] – 2026-12-27 (Updates 148–152)
+Protokoll-Version: `30`
+
+### Update 152 – Voicelines fuer Bar-Briefings, In-Flight-Comms und erweitertes WAV/OGG/MP3-Laden (2026-12-27) `[Missionen & Audio]`
+- **Dev:** Neue Module client/audio/audio_stream_loader.gd (WAV 8/16/24/32-Bit PCM, 32/64-Bit IEEE-Float, WAVE_FORMAT_EXTENSIBLE, Mehrkanal-Downmix, OGG, MP3 + mod://-Cache-Aufloesung) und client/audio/voice_queue_player.gd; ModManager um .mp3 erweitert; PROTOCOL_VERSION 29->30; NetSync/MissionRuntime/MissionHandler/ServerMain/ClientMain/CoopUI fuer voice_line (speaker/subtitle), comm (audio_path) und image_2d (reveal_after_voice) erweitert; MissionMediaOverlay um sequenzielle Briefing-Voicelines, Untertitel, Skip-Buttons, Summary-Reveal und Standalone-Untertitel erweitert; CommWindow spielt gekoppelte Sprachdateien inkl. Auto-Dauer; MissionCueInspector/MissionNodeCueBox/NarrativeValidator aktualisiert.
+- **Dev:** Fix in client/audio/audio_stream_loader.gd: _try_godot_wav_fallback ruft load_from_file nun ueber eine AudioStreamWAV-Instanz statt AudioStreamWAV.call() auf.
+- **Dev:** Fix 2 in client/audio/audio_stream_loader.gd: load_wav_stream unterstuetzt nun zusaetzlich MP3-in-WAV (0x0055/0x0050 via AudioStreamMP3), IMA ADPCM (0x0011), MS ADPCM (0x0002), A-law (0x0006) und mu-law (0x0007) direkt zur Laufzeit.
+- **User:** Missions-Voicelines (WAV, OGG, MP3 aus Basisspiel und Mods) werden nun zuverlaessig und nacheinander abgespielt. Bar-Briefings zeigen Hintergrundbild, Sprachausgabe mit optionalen Untertiteln und Fortschritt sowie den abschliessenden Zusammenfassungstext. Funknachrichten im Flug koennen nun Text und Sprachausgabe kombiniert abspielen.
+- **User:** Parse-Fehler beim Laden externer WAV-Dateien behoben.
+- **User:** Komprimierte WAV-Voicelines (z. B. MP3-in-WAV oder ADPCM) werden nun direkt ohne vorherige Konvertierung abgespielt.
+
+### Update 151 – Mission-Editor: Verbindungen loeschen & Cue-Anzeige mit Drag&Drop (2026-12-26) `[Editor]`
+- **Dev:** tools/mission_node_cue_box.gd (neu), tools/mission_editor_panel.gd: On-Enter-/On-Exit-Cues direkt in GraphNodes mit Drag&Drop (Umsortieren & Verschieben zwischen Nodes) angezeigt; direkte X-Buttons zum Loeschen von Verbindungen sowie StringName-Fix in _on_disconnection_request.
+- **User:** Im Missions-Editor lassen sich Verbindungen nun direkt am Node loeschen und Cues per Drag & Drop sortieren oder zwischen Nodes verschieben.
+
+### Update 150 – Formationsflug, Tradelane-/Sprung-Begleitung, NPC-Namen, Dock-Comms & Editor-Trigger (2026-12-25) `[Missionen & KI]`
+- **Dev:** server/formation_manager.gd (neu), server/mission_handler.gd, server/server_main.gd: Formationsflug inkl. Tradelane- und System-Sprung-Mitnahme fuer follow_player-NPCs; client/ui/client_main.gd & flight_hud.gd: Missions-NPC-Namen erhalten und im HUD anzeigen; client/ui/comm_window.gd: Missions-Comms auch im Dock abspielen; tools/mission_editor_panel.gd: Trigger-Box unten in GraphNodes; data/missions/mission_find_von_claussen.json: Blutdrachen starten ab Kyoto.
+- **User:** Begleit-NPCs fliegen nun in Formation, folgen durch Handelsrouten und Sprungtore/-loecher und zeigen ihre echten Namen; Missions-Funksprueche funktionieren auch angedockt.
+
+### Update 149 – Fix: Doppelte on_player_entered_bar-Deklaration bereinigt (2026-12-25) `[Bugfix]`
+- **Dev:** server/mission_runtime.gd, server/mission_handler.gd: Event/Trigger enter_bar ueber bestehenden Bar-Aufruf verdrahtet; docs/STORY_PROMPT.md an aktuelles MissionGraphDef-/NarrativeValidator-Schema angepasst.
+- **Dev:** data/missions/mission_find_von_claussen.json & _texts.json: Vollstaendige Story-Mission (Kyoto -> Sigma 13 -> Neu Berlin -> Frankfurt -> Hamburg/Osiris) inkl. Eskorte, Bar-Trigger, Gefechten und Holdout-Timer angelegt.
+- **Dev:** server/mission_runtime.gd, server/mission_handler.gd: Doppelte Funktionsdeklaration und ggf. doppelte enter_bar-Zweige/Aufrufe entfernt.
+- **User:** Story-Missionen koennen nun direkt auf das Betreten einer Stations-Bar reagieren.
+- **User:** Erste Story-Mission 'Extraktion: Von Claussen' spielbar hinzugefuegt.
+- **User:** Fehler beim Laden des Missions-Editors behoben.
+
+### Update 148 – Namenskollision mit RigidBody3D.get_angular_velocity behoben (2026-12-25) `[Netzwerk & Kampf]`
+- **Dev:** Neu: shared/ship/remote_ship_interpolator.gd (Snapshot-Puffer, PLL-Uhr, Hermite-Interpolation, Slerp, gedaempfte Extrapolation). Geaendert: shared/network_config.gd (PROTOCOL_VERSION 27->28), shared/net_sync.gd & server/system_instance.gd & client/ui/client_main.gd (srv_time im State-Broadcast), shared/ship/ship.gd (PHYSICS_INTERPOLATION_MODE_OFF fuer CLIENT_REMOTE & Anbindung).
+- **Dev:** Geaendert: shared/network_config.gd (PROTOCOL_VERSION 28->29), shared/ship_input.gd & shared/net_sync.gd & shared/ship/ship.gd & server/server_main.gd (aim_dist in ShipInput/send_input), client/ui/flight_hud.gd (Lead-Lock vs. Rumpf-Lock getrennt, Behind-Camera-Guard), client/flight/ship_controller.gd (Cursor-Raycast fuer exakte Konvergenzdistanz), server/combat_manager.gd (Client-aim_dist nutzen & Konvergenzkegel auf ~7.2 Grad verschaerft), client/ui/client_main.gd (send_client_pose vor send_input mit 60 Hz beim Feuern, bewegungskompensierter Muzzle-Resolver), client/flight/projectile_visuals.gd (Laengsprojektion entlang Strahl).
+- **Dev:** Geaendert: shared/ship/ship.gd (_client_auth_lin_vel/_client_auth_ang_vel Cache + get_velocity/get_angular_velocity gegen Godot-Kinematic-Freeze-Overwrite), server/combat_manager.gd (get_velocity() fuer Primaerwaffen/Tuerme/Konvergenz sowie aim_dist fuer manuelles Turmfeuer), server/system_instance.gd & server/movement_validator.gd & server/ai_pilot.gd (Umstellung auf get_velocity/get_angular_velocity).
+- **Dev:** Geaendert: shared/ship/ship.gd, server/system_instance.gd, server/movement_validator.gd (Umbenennung get_angular_velocity -> get_effective_angular_velocity).
+- **User:** KI- und Mitspieler-Schiffe fliegen wieder fluessig ohne Vor- und Zurueck-Ruckeln in der Flugbahn.
+- **User:** Eigene Schuesse fliegen zuverlaessig direkt Richtung Mauscursor und Vorhaltepunkt ohne Ausreisser.
+- **User:** Salven von Primaerwaffen und Geschuetztuermen konvergieren nun auch bei voller Fahrt und Manoevern exakt im Mauscursor.
+- **User:** Keine spielerrelevante Aenderung (Parser-Korrektur).
+
 ## [v0.5.7] – 2026-12-24 (Updates 140–147)
 Protokoll-Version: `27`
 

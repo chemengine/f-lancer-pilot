@@ -2,6 +2,32 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
+## v0.5.8 – 2026-12-27 (Updates 148–152)
+
+Protokoll-Version: `30`
+
+### Netzwerk & Kampf
+- KI- und Mitspieler-Schiffe fliegen wieder fluessig ohne Vor- und Zurueck-Ruckeln in der Flugbahn.
+- Eigene Schuesse fliegen zuverlaessig direkt Richtung Mauscursor und Vorhaltepunkt ohne Ausreisser.
+- Salven von Primaerwaffen und Geschuetztuermen konvergieren nun auch bei voller Fahrt und Manoevern exakt im Mauscursor.
+- Keine spielerrelevante Aenderung (Parser-Korrektur).
+
+### Bugfix
+- Story-Missionen koennen nun direkt auf das Betreten einer Stations-Bar reagieren.
+- Erste Story-Mission 'Extraktion: Von Claussen' spielbar hinzugefuegt.
+- Fehler beim Laden des Missions-Editors behoben.
+
+### Missionen & KI
+- Begleit-NPCs fliegen nun in Formation, folgen durch Handelsrouten und Sprungtore/-loecher und zeigen ihre echten Namen; Missions-Funksprueche funktionieren auch angedockt.
+
+### Editor
+- Im Missions-Editor lassen sich Verbindungen nun direkt am Node loeschen und Cues per Drag & Drop sortieren oder zwischen Nodes verschieben.
+
+### Missionen & Audio
+- Missions-Voicelines (WAV, OGG, MP3 aus Basisspiel und Mods) werden nun zuverlaessig und nacheinander abgespielt. Bar-Briefings zeigen Hintergrundbild, Sprachausgabe mit optionalen Untertiteln und Fortschritt sowie den abschliessenden Zusammenfassungstext. Funknachrichten im Flug koennen nun Text und Sprachausgabe kombiniert abspielen.
+- Parse-Fehler beim Laden externer WAV-Dateien behoben.
+- Komprimierte WAV-Voicelines (z. B. MP3-in-WAV oder ADPCM) werden nun direkt ohne vorherige Konvertierung abgespielt.
+
 ## v0.5.7 – 2026-12-24 (Updates 140–147)
 
 Protokoll-Version: `27`

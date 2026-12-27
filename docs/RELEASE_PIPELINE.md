@@ -52,7 +52,7 @@ bash tools/update_project_index.sh
 python3 tools/record_changelog.py render
 ```
 
-Mit folgendem command wird die version erhöht:
+Mit folgendem command wird optional manuell die version erhöht (idR nicht nötig):
 ```bash
 python3 tools/record_changelog.py bump
 ```
@@ -120,7 +120,7 @@ Alle durch Release und Publish aktualisierten Dateien (`shared/network_config.gd
 ```bash
 git status
 git add -A
-git commit -m "Release v0.5.5"
+git commit -m "Release v0.5.7"
 git push
 ```
 
