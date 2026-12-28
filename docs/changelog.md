@@ -2,6 +2,28 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
+## v0.6.0 – 2026-12-28 (Updates 162–167)
+
+Protokoll-Version: `31`
+
+### Audio & Editor
+- Fuer jede Region lassen sich im Universums-Editor nun eigene Musik-Tracks fuer Normal, Danger und Battle (inkl. Vorschau und Standard-Fallback) festlegen, die beim Systemwechsel automatisch ueberblenden.
+
+### Fix
+- Begleit- und Eskortschiffe im Formationsflug passen ihre Geschwindigkeit nun exakt an den Gruppenfuehrer an (auch im Reiseflug), ueberholen nicht mehr in Schleifen und fliegen ruhig ohne hochfrequentes Ruckeln.
+- Ladezeiten bei grossen Mods drastisch verkuerzt und Haenger beim Starten neuer lokaler Spielstaende behoben; Verbindungsstatus und eventuelle Startfehler werden nun zuverlaessig im Hauptmenue angezeigt.
+
+### Editor
+- Die Asset-Auswahl im Editor uebernimmt nun den gewaehlten Pfad zuverlaessig und kopiert bereits im Mod liegende Assets nicht mehr versehentlich in Ueberordner.
+
+### UI & Navigation
+- Beim Abdocken waehrend einer aktiven Mission oeffnet sich nun die System-NavMap mit Missions-Briefing und Continue-Button zum eigentlichen Abdocken; Wegpunkte & Beacons stehen links, die System-Info bleibt der Universumskarte vorbehalten.
+
+### Tools
+- Neues Entwickler-Tool zum Durchsuchen und Extrahieren von Freelancer-Raumfunk- und Voice-Audio-Dateien.
+- Der Audio-Extraktor kann nun im Raw-Modus saemtliche Clips aus Freelancer-UTF-Archiven ohne Limit und ohne INI-Zuordnung entpacken.
+- Der Audio-Extraktor sortiert Film- und Flugdialoge nun automatisch in eine einheitliche Missions-Ordnerstruktur und kann bisher unbekannte Hash-Dateien aufloesen.
+
 ## v0.5.9 – 2026-12-28 (Updates 153–161)
 
 Protokoll-Version: `31`

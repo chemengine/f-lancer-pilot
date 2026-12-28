@@ -3,6 +3,37 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
+## [v0.6.0] – 2026-12-28 (Updates 162–167)
+Protokoll-Version: `31`
+
+### Update 167 – Mod-Hash-Cache & robuster Embedded-Server-Start fuer grosse Mods (2026-12-28) `[Fix]`
+- **Dev:** shared/mod_hash_cache.gd (neu): persistenter mtime-basierter SHA-256- und Groessen-Cache mit 1-MiB-Streaming und atomarem Speichern; client/embedded_server_connector.gd (neu): Prozess-Ueberwachung und Retry-Schleife fuer lokale Serverstarts; shared/mod_manager.gd & shared/data_registry.gd: Ein-Pass-Fingerprint + Ladezeit-Logging; client/ui/client_main.gd: Fast-Path in _on_server_mods_received bei identischem Mod-Hash, Anbindung EmbeddedServerConnector und durchgaengige Menu-Status-Rueckmeldungen.
+- **User:** Ladezeiten bei grossen Mods drastisch verkuerzt und Haenger beim Starten neuer lokaler Spielstaende behoben; Verbindungsstatus und eventuelle Startfehler werden nun zuverlaessig im Hauptmenue angezeigt.
+
+### Update 166 – Freelancer Audio-Extraktor: Global-Index, Ordnerstruktur & Hash-Resolver (2026-12-28) `[Tools]`
+- **Dev:** tools/fl_audio_extractor.py angelegt: BINI-Decoder, INI-Parser, UTF-Archiv-Reader, Freelancer-CreateID-Hash-Mapping und CLI-Befehle (scan, search, inspect-utf, extract).
+- **Dev:** tools/fl_audio_extractor.py: --raw-Flag in extract ergaenzt (entpackt alle Eintraege aller .utf-Archive inkl. ungemappter Clips mit Kollisionsschutz und mapped/type-Feldern im Manifest), Standard fuer --limit auf 0 (unbegrenzt) gesetzt.
+- **Dev:** tools/fl_audio_extractor.py: Globaler Hash-Index ueber DATA/AUDIO, DATA/MISSIONS und DATA/SCRIPTS inkl. Szenen-zu-Mission-Mapping, standardmaessiges --layout structured (mXX/flight, mXX/scene_sXXX, chatter/, unmapped/), vorberechnete CreateID-Tabelle sowie Muster-Resolver (--resolve-unknown und Subcommand resolve-hash).
+- **User:** Neues Entwickler-Tool zum Durchsuchen und Extrahieren von Freelancer-Raumfunk- und Voice-Audio-Dateien.
+- **User:** Der Audio-Extraktor kann nun im Raw-Modus saemtliche Clips aus Freelancer-UTF-Archiven ohne Limit und ohne INI-Zuordnung entpacken.
+- **User:** Der Audio-Extraktor sortiert Film- und Flugdialoge nun automatisch in eine einheitliche Missions-Ordnerstruktur und kann bisher unbekannte Hash-Dateien aufloesen.
+
+### Update 165 – NavMap-Briefing beim Abdocken & 3-Spalten-Systemkarte (2026-12-28) `[UI & Navigation]`
+- **Dev:** client/ui/star_map_sidebars.gd (neu), client/ui/star_map.gd (3-Spalten-Layout: Wegpunkte/Beacons links, Mission/Objekt rechts ohne System-Info in System-Ansicht, Continue-Leiste), client/ui/coop_ui.gd (Abdock-Weiche bei aktiver Mission)
+- **User:** Beim Abdocken waehrend einer aktiven Mission oeffnet sich nun die System-NavMap mit Missions-Briefing und Continue-Button zum eigentlichen Abdocken; Wegpunkte & Beacons stehen links, die System-Info bleibt der Universumskarte vorbehalten.
+
+### Update 164 – Asset-Auswahl im Editor korrigiert (2026-12-28) `[Editor]`
+- **Dev:** shared/mod_manager.gd (import_asset_to_mod behaelt bestehende Unterordner-Pfade innerhalb des aktiven Mods ohne Kopie bei), tools/content_editor.gd (_on_file_picked erkennt res://-Pfade aus ACCESS_FILESYSTEM, prueft is_instance_valid und emittiert text_changed bei fehlendem Callback)
+- **User:** Die Asset-Auswahl im Editor uebernimmt nun den gewaehlten Pfad zuverlaessig und kopiert bereits im Mod liegende Assets nicht mehr versehentlich in Ueberordner.
+
+### Update 163 – Formationsflug: Leader-Speed-Sync & Ruckelfreiheit (2026-12-28) `[Fix]`
+- **Dev:** shared/ship/ship.gd (formation_speed_cap in _step_flight_physics), server/formation_manager.gd (kontinuierlicher Formationsregler, Leader-Geschwindigkeitsanpassung im Normal- und Cruise-Flug, Deadzone-Lenkung, max_forward_speed-Fix), server/mission_handler.gd (Speed-Cap-Reset & FormationManager fuer escort_group)
+- **User:** Begleit- und Eskortschiffe im Formationsflug passen ihre Geschwindigkeit nun exakt an den Gruppenfuehrer an (auch im Reiseflug), ueberholen nicht mehr in Schleifen und fliegen ruhig ohne hochfrequentes Ruckeln.
+
+### Update 162 – Musik-Tracks pro Region (Normal, Danger, Battle) (2026-12-28) `[Audio & Editor]`
+- **Dev:** RegionMusicResolver (client/audio/region_music_resolver.gd) und RegionMusicEditorSection (tools/region_music_editor_section.gd) angelegt; DataRegistry um music_normal/music_danger/music_battle pro Region erweitert; AudioManager um Regions-/System-Kontext und Pfad-Wechsel-Crossfade ergaenzt; ClientMain und UniverseEditorPanel verdrahtet.
+- **User:** Fuer jede Region lassen sich im Universums-Editor nun eigene Musik-Tracks fuer Normal, Danger und Battle (inkl. Vorschau und Standard-Fallback) festlegen, die beim Systemwechsel automatisch ueberblenden.
+
 ## [v0.5.9] – 2026-12-28 (Updates 153–161)
 Protokoll-Version: `31`
 
