@@ -3,6 +3,49 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
+## [v0.5.9] – 2026-12-28 (Updates 153–161)
+Protokoll-Version: `31`
+
+### Update 161 – Entscheidungs-Panel ueberdeckt 2D-Briefing mit vollem Beschreibungstext (2026-12-28) `[Missionen & UI]`
+- **Dev:** Angepasst: client/ui/mission_overlay_layout.gd (grosszuegiges Stations-/Modal-Overlay ohne kuenstliche Prompt-Hoehengrenze, Scroll nur noch als Bildschirm-Fallback), client/ui/mission_media_overlay.gd (Decision-Panel ueberlagert 2D-Modal nach Dialogende statt gequetschter Box darunter, set_docked_mode), client/ui/coop_ui.gd (Weiterleitung Dock-Status).
+- **User:** Auf Stationen und nach 2D-Briefings erscheint das Entscheidungs-Fenster nun mittig ueber dem 2D-Bild mit vollstaendig lesbarem Beschreibungstext und Auswahl-Buttons ohne kleinen Scrollbereich.
+
+### Update 160 – Chronologisches Dialog-Protokoll im Missions-Logbuch (neueste Eintraege oben) (2026-12-28) `[Missionen & UI]`
+- **Dev:** Angepasst: server/mission_dialog_log_helper.gd (gemeinsame Journal-Sequenznummer seq), server/mission_runtime.gd (_record_node_task_entered mit seq/timestamp-Update), client/ui/logbook_panel.gd (Integration von Dialog-Protokollen in chronologischen Verlauf & neueste Eintraege oben).
+- **User:** Dialog-Protokolle im Missions-Logbuch sind nun chronologisch an den jeweiligen Missionsschritten einsortiert und zeigen die neuesten Eintraege oben.
+
+### Update 159 – Viewport-sicheres Layout fuer Koop-Entscheidungen und eingebettete 2D-Modal-Entscheidungen (2026-12-28) `[Missionen & UI]`
+- **Dev:** Neu: client/ui/mission_overlay_layout.gd (dynamisches Viewport-Fitting, proportionale Bildhoehe bei sichtbarer Entscheidung, Scroll-Begrenzung fuer Prompt & Optionen). Angepasst: client/ui/mission_media_overlay.gd (RichTextLabel-Prompts, Options-ScrollContainer, zentriertes Decision-Panel mit clip_contents).
+- **User:** Entscheidungs-Fenster und eingebettete Auswahl-Buttons in 2D-Briefings bleiben nun bei jeder Bildschirmgroesse und UI-Skalierung vollstaendig sichtbar und scrollbar.
+
+### Update 158 – Einheitliche 2D-Bildskalierung, Viewport-sichere Fenster & Voiceline-Dialogprotokoll im Logbuch (2026-12-28) `[Missionen & UI]`
+- **Dev:** Neu: server/mission_dialog_log_helper.gd. Angepasst: client/ui/image_motion_controller.gd (Cover-UV-Skalierung im Shader), client/ui/mission_media_overlay.gd (_fit_modal_to_viewport & einheitlicher 16:9-Bildrahmen), client/ui/coop_ui.gd (_fit_panel_to_viewport clamping), client/ui/logbook_panel.gd (HFlowContainer-Filterleiste gegen Clipping & Dialog-Protokoll statt Briefing-Oeffnen-Buttons), server/mission_runtime.gd (Voiceline-Dialoge in dialog_log & Journal-Snapshot).
+- **User:** Logbuch- und Briefing-Fenster werden nicht mehr abgeschnitten, 2D-Missionsbilder erscheinen verzerrungsfrei in einheitlicher Groesse und das Missions-Logbuch zeigt abgespielte Voiceline-Dialoge als lesbares Protokoll statt Bild-Buttons an.
+
+### Update 157 – Decision-Gating waehrend Dialogen, 2D-Modal Auto-Close & Auto-Edge-Umbenennung (2026-12-28) `[Missionen & Editor]`
+- **Dev:** Erweitert: client/ui/briefing_sequence_queue.gd (Decision-Gating bei laufenden Voicelines/Slides & Auto-Close-Timer). Angepasst: mission_media_overlay.gd (duenne Delegation, Mission-weites Schliessen nach Decision-Aufloesung), mission_runtime.gd & mission_cue_inspector.gd (auto_close_after_voice & auto_close_delay_sec), mission_editor_panel.gd (automatische Umbenennung von edge_*-IDs inkl. Decision-Option-Referenzen bei Node-Rename).
+- **User:** Entscheidungs-Buttons erscheinen in 2D-Briefings erst nach Ende des Dialogs, 2D-Briefings koennen sich danach automatisch zurueck in die Bar schliessen und umbenannte Nodes ziehen ihre Edge-IDs im Editor automatisch nach.
+
+### Update 156 – Synchronisierte Multi-Bild-Briefings, komplettes Briefing-Skip & Banner-Unterdrueckung in Szenen (2026-12-28) `[Missionen & Briefing]`
+- **Dev:** Neu: client/ui/briefing_sequence_queue.gd (Koppelung mehrerer image_2d-Cues an VoiceQueuePlayer-Sequenznummern). Angepasst: voice_queue_player.gd (seq-IDs), mission_media_overlay.gd (sequenzieller Bildwechsel auf voice_finished, vollstaendiger Skip inkl. Missions-Voice-Stopp), mission_update_notifier.gd & coop_ui.gd (Unterdrueckung/Verzoegerung von Update-Bannern in 2D-/3D-Szenen), mission_runtime.gd (has_modal_scene/suppress_update_banner), mission_cue_inspector.gd.
+- **User:** Mehrere 2D-Briefing-Bilder wechseln nun synchron zu den Sprachzeilen statt durchzurauschen, 'Briefing ueberspringen' ueberspringt komplette Szenen sauber und Missions-Update-Banner stoeren waehrend aktiver Briefings nicht mehr.
+
+### Update 155 – Fokus-/Auswahlerhalt beim Speichern & fixierter +Cue-Button mit eigener Cue-Scroll-Liste (2026-12-28) `[Mission-Editor]`
+- **Dev:** Neu: tools/mission_cue_list_widget.gd (fixierter Cue-Header mit On-Enter/On-Exit-Tabs, Cue-Typ-Auswahl, +Cue-Button und eigenem ScrollContainer). Angepasst: tools/mission_cue_inspector.gd (VSplitContainer + capture_view_state/restore_view_state), tools/mission_editor_panel.gd (preserve_selection beim Speichern inkl. Graph-Zoom/Scroll und Node-Selektion).
+- **User:** Im Missions-Editor bleiben der ausgewaehlte Node, der Inspektor-Status und die Kamera-Position nach dem Speichern erhalten; der '+ Cue'-Button bleibt dank eigenem Cue-Scrollbereich immer sichtbar.
+
+### Update 154 – 2D-Modal Musik-Override, Dialog-Ducking, Entscheidungs-Buttons unter 2D-Bildern & Stationsraum-Trigger (2026-12-28) `[Missionen & Audio]`
+- **Dev:** Teil 1: Neu client/audio/music_ducking_controller.gd (AudioEffectAmplify-Ducking auf Music-Bus). Angepasst: audio_manager.gd (priorisierte Music-Overrides modal_2d > mission & Ducking-Step), comm_window.gd (Ducking bei Funk-Sprachausgabe), mission_media_overlay.gd (2D-Modal Music-Override, eingebettete Decision-Buttons unter 2D-Bildern, Timeout=0).
+- **Dev:** Teil 2: Neu server/mission_room_trigger_helper.gd. PROTOCOL_VERSION 30 -> 31 (network_config.gd) & RPC report_station_room_entered (net_sync.gd). Angepasst: coop_ui.gd, client_main.gd, server_main.gd, mission_runtime.gd (enter_station_room, timeout_sec=0, auto_loop_on_decline, image_2d music_override), mission_cue_inspector.gd, mission_editor_panel.gd, narrative_validator.gd, mission_dry_run_panel.gd.
+- **User:** Musik wird bei Dialogen und Voicelines automatisch sanft gedaempft, 2D-Briefings unterstuetzen eigene Hintergrundmusik sowie direkte Entscheidungs-Buttons ohne Zeitlimit.
+- **User:** Missionen koennen nun beim Oeffnen bestimmter Stationsraeume (Bar, Hangar, Ausruestungs-, Schiffs-, Fracht- oder Fraktionshaendler) ausgeloest werden; Koop-Entscheidungen unterstuetzen unendliche Bedenkzeit (Timeout 0) und optionales Zurueckspringen bei Ablehnung.
+
+### Update 153 – 2D-Bild-Animation (Ken Burns), Node-Update-Banner mit Sound & saubere Flug-HUD-Wegpunkte (2026-12-28) `[Missionen & HUD]`
+- **Dev:** Neu: client/ui/image_motion_controller.gd (Shader-Ken-Burns), client/ui/mission_update_notifier.gd (Node-Wechsel-Erkennung). Angepasst: mission_media_overlay.gd, notice_banner.gd, coop_ui.gd, client_main.gd, flight_hud.gd (Multi-Line-Wrapping & Objektname ohne Node-Titel), mission_runtime.gd, server_main.gd, mission_cue_inspector.gd.
+- **Dev:** Fix in client/ui/coop_ui.gd::set_mission_runtime_state(): has_meta("_mission_update_notifier") vor get_meta() geprueft, um Godot-4-C++-Fehlermeldung bei fehlendem Meta-Key zu vermeiden.
+- **User:** 2D-Missionsbilder bewegen sich nun sanft per Zoom/Pan, neue Missions-Phasen melden sich mit Sound und Beschreibung im Banner und Wegpunkt-Texte im Flug-HUD werden nicht mehr abgeschnitten oder mit dem Node-Titel ueberladen.
+- **User:** Fehlerlog-Meldung beim ersten Empfang von Missions-Updates behoben.
+
 ## [v0.5.8] – 2026-12-27 (Updates 148–152)
 Protokoll-Version: `30`
 

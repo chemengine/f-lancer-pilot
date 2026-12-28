@@ -2,6 +2,33 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
+## v0.5.9 – 2026-12-28 (Updates 153–161)
+
+Protokoll-Version: `31`
+
+### Missionen & HUD
+- 2D-Missionsbilder bewegen sich nun sanft per Zoom/Pan, neue Missions-Phasen melden sich mit Sound und Beschreibung im Banner und Wegpunkt-Texte im Flug-HUD werden nicht mehr abgeschnitten oder mit dem Node-Titel ueberladen.
+- Fehlerlog-Meldung beim ersten Empfang von Missions-Updates behoben.
+
+### Missionen & Audio
+- Musik wird bei Dialogen und Voicelines automatisch sanft gedaempft, 2D-Briefings unterstuetzen eigene Hintergrundmusik sowie direkte Entscheidungs-Buttons ohne Zeitlimit.
+- Missionen koennen nun beim Oeffnen bestimmter Stationsraeume (Bar, Hangar, Ausruestungs-, Schiffs-, Fracht- oder Fraktionshaendler) ausgeloest werden; Koop-Entscheidungen unterstuetzen unendliche Bedenkzeit (Timeout 0) und optionales Zurueckspringen bei Ablehnung.
+
+### Mission-Editor
+- Im Missions-Editor bleiben der ausgewaehlte Node, der Inspektor-Status und die Kamera-Position nach dem Speichern erhalten; der '+ Cue'-Button bleibt dank eigenem Cue-Scrollbereich immer sichtbar.
+
+### Missionen & Briefing
+- Mehrere 2D-Briefing-Bilder wechseln nun synchron zu den Sprachzeilen statt durchzurauschen, 'Briefing ueberspringen' ueberspringt komplette Szenen sauber und Missions-Update-Banner stoeren waehrend aktiver Briefings nicht mehr.
+
+### Missionen & Editor
+- Entscheidungs-Buttons erscheinen in 2D-Briefings erst nach Ende des Dialogs, 2D-Briefings koennen sich danach automatisch zurueck in die Bar schliessen und umbenannte Nodes ziehen ihre Edge-IDs im Editor automatisch nach.
+
+### Missionen & UI
+- Logbuch- und Briefing-Fenster werden nicht mehr abgeschnitten, 2D-Missionsbilder erscheinen verzerrungsfrei in einheitlicher Groesse und das Missions-Logbuch zeigt abgespielte Voiceline-Dialoge als lesbares Protokoll statt Bild-Buttons an.
+- Entscheidungs-Fenster und eingebettete Auswahl-Buttons in 2D-Briefings bleiben nun bei jeder Bildschirmgroesse und UI-Skalierung vollstaendig sichtbar und scrollbar.
+- Dialog-Protokolle im Missions-Logbuch sind nun chronologisch an den jeweiligen Missionsschritten einsortiert und zeigen die neuesten Eintraege oben.
+- Auf Stationen und nach 2D-Briefings erscheint das Entscheidungs-Fenster nun mittig ueber dem 2D-Bild mit vollstaendig lesbarem Beschreibungstext und Auswahl-Buttons ohne kleinen Scrollbereich.
+
 ## v0.5.8 – 2026-12-27 (Updates 148–152)
 
 Protokoll-Version: `30`
