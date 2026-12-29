@@ -2,6 +2,49 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
+## v0.6.1 – 2026-12-30 (Updates 168–178)
+
+Protokoll-Version: `36`
+
+### Schiffe & VFX
+- Grosskampfschiffe (z. B. Rheinland Cruiser) unterliegen keinen knappen Stat-Obergrenzen mehr, besitzen proportional skalierte Triebwerkseffekte und zerbrechen bei Zerstoerung ohne unnatuerliches Taumeln in einer mehrstufigen Explosionskette samt driftenden Truemmerteilen.
+
+### KI & Kampf
+- Schiffe nutzen nun feste Klassen (Fighter / Capital Ship), die Kampf- und Zerstoerungsverhalten steuern. Grosskampfschiffe kaempfen ruhig auf Breitseiten-Distanz, und Geschuetztuerme verteilen ihr Feuer bei Umzingelung gestaffelt auf mehrere Angreifer, waehrend koordinierte Salven gezielt gegen anfliegende Schiffe und Formationen abgefeuert werden.
+
+### Debug & Testing
+- Das /spawn-Kommando spawnt ohne Parameter automatisch passende feindliche Schiffe des aktuellen Systems und akzeptiert beliebige Schiffs-IDs, Fraktionen oder Mengen (/spawn list). Missionen koennen im Editor mit einem Debug-Start-Node versehen und im Spiel per /mission debug oder /mission goto direkt an beliebigen Stellen getestet werden.
+- Missions-Debug-Spruenge teleportieren den Spieler nun zuverlaessig direkt zum Zielort (inkl. automatischem Abdocken und Systemwechsel). /spawn erkennt alle geladenen Basis- und Mod-Schiffe flexibel ueber ID, Anzeigenamen, Modellnamen oder Klasse.
+
+### Gameplay & Balance
+- Versehentliche Treffer auf neutrale oder verbuendete Schiffe loesen den Feindstatus nun erst ab einem konfigurierbaren Schadensanteil (Schild + Huelle, Standard 25%) aus statt nach wenigen Streifschuessen; in Story-Missionen erscheinen keine stoerenden Open-World-Funkwarnungen mehr bei Querschlaegern, und in den Developer Options steht ein globaler Slider fuer die Schadensschwelle bereit.
+
+### Kampf & Netzwerk
+- Raketen lenken wieder zuverlaessig ins gewaehlte Ziel, Schuesse spawnen beim Strafen direkt an den Waffenmuendungen, groessere Missionsgefechte blockieren das Feuer nicht mehr und Gegner fliegen deutlich ruhiger.
+- Netzwerk-Staus in grossen Gefechten weiter reduziert, Raketen erfassen und verfolgen Ziele nun auch dynamisch im Flug mit Naeherungszuender, Treffer nutzen echte Schiffsabmessungen inkl. Latenz-Ausgleich und in den Developer Options gibt es einen prozentualen Hitbox-Slider.
+- Grossgefechte mit 12-20 Schiffen und Dutzenden Schnellfeuerwaffen laufen nun ohne Feuerraten-Einbrueche oder Netzwerkstaus; Projektile werden als kompakte Salven uebertragen, per MultiMesh gerendert und starten beim Strafen exakt an den Waffenmuendungen.
+
+### Audio & Editor
+- Mod-Musiktracks koennen jetzt automatisiert als benannte Musik-Overrides (inkl. einzelner regionaler Space-, Danger- und Battle-Tracks) registriert, direkt im Missionseditor ausgewaehlt und im Spiel ueber aktive Mods abgespielt werden.
+
+### HUD & UI
+- Schiffsnamen, Gruppentags und Farben stimmen nun zwischen Flug-HUD und Kontaktliste ueberein. Nicht ausgewaehlte Schiffe zeigen im HUD keine stoerenden Namenslabels mehr, und Off-Screen-Richtungspfeile sitzen naeher an der Bildschirmmitte statt hinter HUD-Panels.
+- Benannte Missions-NPCs werden in HUD und Kontaktliste nun einheitlich im Freelancer-Format mit ihrem Namen und optionaler Fraktion (z. B. RGS - Fischer, Dragons - Hakkera oder nur Sinclair ohne Fraktion) angezeigt, ohne von der Option fuer Freelancer-Pilotennamen verfremdet zu werden.
+
+### Flugsteuerung & Missionen
+- Waehrend des Anflugs oder Andockens laesst sich nun jederzeit der Mausflug zum manuellen Ausweichen/Steuern aktivieren, ohne den Autopiloten abzubrechen; beim Deaktivieren uebernimmt der Autopilot wieder. Shift+W schaltet den Reiseflug und S beendet ihn, ohne den Anflugmodus zu verlassen (F1 beendet weiterhin den Autopiloten). Missionen koennen Rufwerte nun gezielt als Mindestwert fuer die gesamte Koop-Gruppe absichern und Stations-Provokationen fuer sicheres Docking zuruecksetzen.
+
+### Build & Mod-Distribution
+- Mitgelieferte Test-Mods werden beim Spielstart nun automatisch installiert bzw. aktualisiert und fuer neue Spielstaende direkt vorausgewaehlt, sodass Koop-Tester ohne manuelles Entpacken sofort starten koennen.
+
+### Content-Editor & Spielstart
+- Mods koennen nun komplette Start-Loadouts (Schiff, Waffen, Module, Fracht, Verbrauchsgueter, Credits, Ruf und Start-Station/-Position) definieren. Das als Standard markierte Start-Loadout wird im Schnellstart automatisch angewendet; bei der Charaktererstellung koennen Spieler aus allen definierten Start-Loadouts waehlen.
+- Speichern per Strg+S im neuen Loadout-Editor funktioniert nun fehlerfrei.
+- Primaerwaffen und Geschuetztuerme sind im Loadout-Editor nun wieder vollstaendig auswaehlbar.
+
+### KI, Missionen & System-Editor
+- NPCs in Missionen, Patrouillen, Stations-Verteidigungen und per /spawn koennen nun feste NPC-Loadouts (Schiff, Bewaffnung, Module, Munition und Fracht) nutzen; mitgefuehrte Loadout-Fracht wird bei Zerstoerung anteilig als zusaetzlicher Loot gedroppt.
+
 ## v0.6.0 – 2026-12-28 (Updates 162–167)
 
 Protokoll-Version: `31`

@@ -41,7 +41,7 @@ Alle Befehle werden im Projekt-Hauptordner (neben `project.godot`) ausgeführt.
 In `shared/network_config.gd` die neue Release-Version setzen (`PROTOCOL_VERSION` wird bereits bei RPC-Änderungen in `shared/net_sync.gd` erhöht):
 
 ```gdscript
-const APP_VERSION: String = "0.6.0"
+const APP_VERSION: String = "0.6.1"
 const PROTOCOL_VERSION: int = 15
 ```
 
@@ -120,7 +120,7 @@ Alle durch Release und Publish aktualisierten Dateien (`shared/network_config.gd
 ```bash
 git status
 git add -A
-git commit -m "Release v0.5.9"
+git commit -m "Release v0.6.0"
 git push
 ```
 
