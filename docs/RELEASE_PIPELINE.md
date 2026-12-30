@@ -120,7 +120,7 @@ Alle durch Release und Publish aktualisierten Dateien (`shared/network_config.gd
 ```bash
 git status
 git add -A
-git commit -m "Release v0.6.0"
+git commit -m "Release v0.6.2"
 git push
 ```
 

@@ -2,6 +2,13 @@
 
 Übersicht aller spielerrelevanten Änderungen an **F-Lancer Co-op** (neueste Version oben).
 
+## v0.6.2 – 2026-12-30 (Update 179)
+
+Protokoll-Version: `36`
+
+### Build & Mod-Distribution
+- Release-Archive sind deutlich kleiner, da nur tatsaechlich im Mod genutzte Audio-Dateien mitgepackt werden, und fehlerhafte WAV-Reimports waehrend des Exports sind behoben.
+
 ## v0.6.1 – 2026-12-30 (Updates 168–178)
 
 Protokoll-Version: `36`

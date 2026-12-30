@@ -3,6 +3,13 @@
 Automatisch gepflegt durch `tools/record_changelog.py` aus `tools/changelog_data.json`.
 Spieler-Zusammenfassungen für Releases & itch.io stehen in `RELEASE_NOTES.md` und `docs/changelog.md`.
 
+## [v0.6.2] – 2026-12-30 (Update 179)
+Protokoll-Version: `36`
+
+### Update 179 – Audio-Pruning fuer gebuendelte Mods & .gdignore-Schutz gegen WAV-Reimport-Fehler (2026-12-30) `[Build & Mod-Distribution]`
+- **Dev:** Neu: tools/stage_bundled_mod.py (analysiert data/**/*.json & mod.json rekursiv und packt im Standardmodus used-audio nur referenzierte Audio-Dateien statt ungenutzter Audio-Archive; optional --prune-mode=all-assets|none), builds/.gdignore, dist/.gdignore. Geaendert: tools/build_release.sh (erstellt .gdignore in builds/ & dist/, delegiert Mod-Staging an tools/stage_bundled_mod.py), shared/bundled_mod_sync.gd (.no_bundled_overwrite-Schutz fuer lokale Dev-Mod-Ordner).
+- **User:** Release-Archive sind deutlich kleiner, da nur tatsaechlich im Mod genutzte Audio-Dateien mitgepackt werden, und fehlerhafte WAV-Reimports waehrend des Exports sind behoben.
+
 ## [v0.6.1] – 2026-12-30 (Updates 168–178)
 Protokoll-Version: `36`
 
